@@ -77,8 +77,29 @@ export default async function BlogDetailPage({ params }: P) {
     .limit(5)
     .lean() as any[];
 
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: blog.title,
+    description: blog.metaDescription || '',
+    image: blog.metaImage || blog.featuredImage || undefined,
+    datePublished: new Date(blog.publishedAt ?? blog.createdAt).toISOString(),
+    dateModified: new Date(blog.updatedAt ?? blog.publishedAt ?? blog.createdAt).toISOString(),
+    author: blog.authorName
+      ? { '@type': 'Person', name: blog.authorName }
+      : { '@type': 'Organization', name: 'Pristine Gaze', url: 'https://pristinegaze.com.au' },
+    publisher: {
+      '@type': 'Organization',
+      '@id': 'https://pristinegaze.com.au/#organization',
+      name: 'Pristine Gaze',
+      logo: { '@type': 'ImageObject', url: 'https://pristinegaze.com.au/logo.png' },
+    },
+    inLanguage: 'en-AU',
+  };
+
   return (
     <SiteLayout>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}

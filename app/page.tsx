@@ -182,8 +182,60 @@ export default async function HomePage() {
       : []
   ).filter((s) => s.image);
 
+  const orgSchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': 'https://pristinegaze.com.au/#organization',
+        name: 'Pristine Gaze',
+        legalName: 'Pristine Gaze Pty Ltd',
+        url: 'https://pristinegaze.com.au/',
+        logo: { '@type': 'ImageObject', url: 'https://pristinegaze.com.au/logo.png' },
+        description: "Australia's premier investment research platform delivering daily market intelligence, sector analysis and expert insights.",
+        email: 'info@pristinegaze.com.au',
+        telephone: '+61-489-990-844',
+        taxID: '66 680 815 678',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'Ground Floor, 470 St Kilda Rd',
+          addressLocality: 'Melbourne',
+          addressRegion: 'VIC',
+          postalCode: '3004',
+          addressCountry: 'AU',
+        },
+        areaServed: { '@type': 'Country', name: 'Australia' },
+        contactPoint: {
+          '@type': 'ContactPoint',
+          contactType: 'customer support',
+          email: 'info@pristinegaze.com.au',
+          telephone: '+61-489-990-844',
+          areaServed: 'AU',
+          availableLanguage: 'English',
+        },
+        sameAs: [
+          'https://www.facebook.com/people/Pristine-Gaze-AU/61567863413900/',
+          'https://x.com/pristinegazeau',
+          'https://www.instagram.com/pristinegazeau',
+          'https://www.youtube.com/channel/UCkIHGlMawbGVDgmXlcoVsiw',
+          'https://www.reddit.com/user/pristinegazeinc/',
+        ],
+      },
+      {
+        '@type': 'WebSite',
+        '@id': 'https://pristinegaze.com.au/#website',
+        url: 'https://pristinegaze.com.au/',
+        name: 'Pristine Gaze',
+        description: 'Australian investment research: daily market intelligence, sector analysis and expert insights on ASX-listed companies.',
+        inLanguage: 'en-AU',
+        publisher: { '@id': 'https://pristinegaze.com.au/#organization' },
+      },
+    ],
+  };
+
   return (
     <SiteLayout>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }} />
       <section className="homepage-hero">
         <div className="container position-relative">
           <div className="row align-items-start justify-content-center g-5">

@@ -16,6 +16,9 @@ export default function AboutUsPage() {
               <div className="about-intro-copy">
                 <h1>About us</h1>
                 <p>
+                  Pristine Gaze Pty Ltd is an Australian company (ABN 66 680 815 678), based in Melbourne, Victoria. We are separate from and not affiliated with any other businesses using the Pristine Gaze name, including pristinegaze.ca.
+                </p>
+                <p>
                   At Pristine Gaze, we offer Independent Equity Research through technology-powered, in-depth analysis and insights on a range of listed stocks, enabling investors to make informed decisions about Buy, Sell, or Hold positions. Our primary goal is to provide general investment ideas to clients, helping them navigate and succeed in complex financial markets.
                 </p>
                 <p>

@@ -12,9 +12,36 @@ export const metadata: Metadata = {
   title: { default: 'PristineGaze – Australian Investment Research', template: '%s – PristineGaze' },
   description: "Australia's premier investment research platform delivering daily market intelligence, sector analysis and expert insights.",
   icons: { icon: '/favicon.jpg', shortcut: '/favicon.jpg', apple: '/favicon.jpg' },
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
+  robots: {
+    index: true,
+    follow: true,
+    'max-snippet': -1,
+    'max-image-preview': 'large',
+    'max-video-preview': -1,
+    googleBot: { index: true, follow: true },
+  },
   authors: [{ name: 'Pristine Gaze', url: SITE_URL }],
   publisher: 'Pristine Gaze',
+  openGraph: {
+    type: 'website',
+    siteName: 'PristineGaze',
+    title: 'PristineGaze – Australian Investment Research',
+    description: "Australia's premier investment research platform delivering daily market intelligence, sector analysis and expert insights.",
+    url: SITE_URL,
+    images: [{ url: `${SITE_URL}/og-default.jpg`, width: 1200, height: 630, alt: 'PristineGaze – Australian Investment Research' }],
+    locale: 'en_AU',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    site: '@pristinegazeau',
+    title: 'PristineGaze – Australian Investment Research',
+    description: "Australia's premier investment research platform delivering daily market intelligence, sector analysis and expert insights.",
+    images: [`${SITE_URL}/og-default.jpg`],
+  },
+  alternates: {
+    canonical: SITE_URL,
+    languages: { 'en-AU': SITE_URL },
+  },
 };
 
 export default function RootLayout({
@@ -23,7 +50,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en-AU" suppressHydrationWarning>
       <head>
         <DynamicCanonical />
         <Script
