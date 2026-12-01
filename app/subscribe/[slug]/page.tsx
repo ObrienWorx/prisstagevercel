@@ -88,14 +88,6 @@ export default async function ProductDetailPage({ params }: P) {
   const p = await Product.findOne({ slug: productSlug, status: 'published', isActive: true }).lean() as ProductDoc | null;
   if (!p) notFound();
 
-  if (p.customPageHtml) {
-    return (
-      <SiteLayout>
-        <div dangerouslySetInnerHTML={{ __html: p.customPageHtml }} />
-      </SiteLayout>
-    );
-  }
-
   const saleActive = isProductSaleActive(p);
   const saleEnded = isProductSaleEnded(p);
   const showExpiredOffer = isSaleOffer && saleEnded;
@@ -133,6 +125,23 @@ export default async function ProductDetailPage({ params }: P) {
         durationValue: p.durationValue ?? 1,
         durationType: p.durationType ?? 'months',
       }];
+
+  if (p.customPageHtml) {
+    return (
+      <SiteLayout>
+        <div dangerouslySetInnerHTML={{ __html: p.customPageHtml }} />
+        <div className="site-section">
+          <div className="container">
+            <div className="row justify-content-center">
+              <div id="subscribe-now" className="col-lg-5 subscribe-anchor">
+                <PurchaseCard slug={p.slug} plans={plans} saleEndDate={saleEndDate} saleOffer={isSaleOffer} memberSale={p.memberSale} />
+              </div>
+            </div>
+          </div>
+        </div>
+      </SiteLayout>
+    );
+  }
 
   const riskClass = p.riskRating ? `risk-${p.riskRating.toLowerCase().replace(/\s+/g, '-')}` : '';
 
