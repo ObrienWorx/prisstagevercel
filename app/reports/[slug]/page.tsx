@@ -208,15 +208,6 @@ export default async function ReportSlugPage({ params }: P) {
   const sidebarCategories = allReportCats.map((c: any) => ({ name: c.name, slug: c.slug, href: `/${c.slug}`, icon: c.icon }));
   const sidebarLatest = latestReports.map((r: any) => ({ _id: r._id.toString(), title: r.title, featuredImage: r.featuredImage, href: `/reports/${r.slug}` }));
 
-  // Custom HTML page — full-width, no sidebar, no access gate
-  if (report.customPageHtml) {
-    return (
-      <SiteLayout>
-        <div dangerouslySetInnerHTML={{ __html: report.customPageHtml }} />
-      </SiteLayout>
-    );
-  }
-
   const subscribeBox = !hasAccess && (
     <div className="mt-4">
       {!isLoggedIn && (

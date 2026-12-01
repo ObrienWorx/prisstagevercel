@@ -22,7 +22,6 @@ export interface IReport extends Document {
   featured: boolean;
   publishedAt: Date | null;
   pdfUrl: string;
-  customPageHtml: string;
   metaTitle: string;
   metaDescription: string;
   metaImage: string;
@@ -114,9 +113,6 @@ if (mongoose.models.Report) {
 
   if (!cachedReportSchema.path('pdfUrl')) {
     missingPaths.pdfUrl = { type: String, default: '' };
-  }
-  if (!cachedReportSchema.path('customPageHtml')) {
-    missingPaths.customPageHtml = { type: String, default: '' };
   }
 
   if (Object.keys(missingPaths).length) {

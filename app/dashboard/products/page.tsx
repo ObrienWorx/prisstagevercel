@@ -33,7 +33,7 @@ interface Product {
   memberSale?: boolean;
   popularBadgeText?: string;
   bundledProducts?: string[];
-  metaTitle: string; metaDescription: string; metaImage: string;
+  metaTitle: string; metaDescription: string; metaImage: string; customPageHtml: string;
 }
 
 const RISK_COLORS: Record<string, { bg: string; color: string }> = {
@@ -60,7 +60,7 @@ const empty = {
   memberSale: false,
   popularBadgeText: '',
   bundledProducts: [] as string[],
-  metaTitle: '', metaDescription: '', metaImage: '',
+  metaTitle: '', metaDescription: '', metaImage: '', customPageHtml: '',
 };
 
 // Show stored UTC date as Sydney local time in the datetime-local input
@@ -151,7 +151,7 @@ export default function ProductsPage() {
       memberSale: item.memberSale ?? false,
       popularBadgeText: item.popularBadgeText ?? '',
       bundledProducts: (item.bundledProducts ?? []).map(String),
-      metaTitle: item.metaTitle ?? '', metaDescription: item.metaDescription ?? '', metaImage: item.metaImage ?? '',
+      metaTitle: item.metaTitle ?? '', metaDescription: item.metaDescription ?? '', metaImage: item.metaImage ?? '', customPageHtml: item.customPageHtml ?? '',
     });
     setSalePeriodOpen(false);
     setErr(''); setShowModal(true);
@@ -630,6 +630,13 @@ export default function ProductsPage() {
                   </div>
                   <div className="col-12">
                     <ImageUpload label="Meta Image" value={form.metaImage} onChange={(url) => setForm({ ...form, metaImage: url })} />
+                  </div>
+
+                  <div className="col-12"><hr className="my-1" /><div className="form-section-title">Custom Sale Page (optional)</div></div>
+                  <div className="col-12">
+                    <label className="form-label">Custom Page HTML</label>
+                    <small className="text-muted d-block mb-1">If set, this HTML replaces the entire product page. Leave blank to use the default layout.</small>
+                    <textarea className="form-control font-monospace" rows={10} value={form.customPageHtml} onChange={(e) => setForm({ ...form, customPageHtml: e.target.value })} placeholder="Paste full HTML here..." />
                   </div>
                 </div>
 

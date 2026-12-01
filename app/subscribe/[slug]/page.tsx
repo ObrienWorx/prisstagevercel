@@ -37,6 +37,7 @@ type ProductDoc = {
   saleOverBanner?: string;
   riskRating?: string;
   memberSale?: boolean;
+  customPageHtml?: string;
 };
 
 const SALE_OFFER_SUFFIX = '-limited-sale-offer';
@@ -86,6 +87,15 @@ export default async function ProductDetailPage({ params }: P) {
   await connectDB();
   const p = await Product.findOne({ slug: productSlug, status: 'published', isActive: true }).lean() as ProductDoc | null;
   if (!p) notFound();
+
+  if (p.customPageHtml) {
+    return (
+      <SiteLayout>
+        <div dangerouslySetInnerHTML={{ __html: p.customPageHtml }} />
+      </SiteLayout>
+    );
+  }
+
   const saleActive = isProductSaleActive(p);
   const saleEnded = isProductSaleEnded(p);
   const showExpiredOffer = isSaleOffer && saleEnded;

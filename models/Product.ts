@@ -38,6 +38,7 @@ export interface IProduct extends Document {
   metaTitle: string;
   metaDescription: string;
   metaImage: string;
+  customPageHtml: string;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -84,6 +85,7 @@ const ProductSchema = new Schema<IProduct>(
     metaTitle: { type: String, default: '' },
     metaDescription: { type: String, default: '' },
     metaImage: { type: String, default: '' },
+    customPageHtml: { type: String, default: '' },
   },
   { timestamps: true }
 );
