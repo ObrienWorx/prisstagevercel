@@ -245,7 +245,7 @@ export default function OrderDetailPage() {
       {showInvoice && (
         <InvoiceModal
           orderNumber={order.orderNumber}
-          purchaseDate={order.purchaseDate}
+          purchaseDate={order.createdAt}
           billTo={{ name: order.subscriber?.name, email: order.subscriber?.email, phone: order.subscriber?.phone }}
           items={items.map(it => ({
             name: it.product?.name ?? '—',

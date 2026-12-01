@@ -11,7 +11,7 @@ interface Transaction {
 interface SubscriberUser { name: string; email: string; }
 interface OrderItem { product: { name: string; durationValue?: number; durationType?: string }; pricePaid: number; startDate: string; expiryDate: string; durationValue: number; durationType: string; }
 interface FullOrder {
-  _id: string; orderNumber: string; pricePaid: number; purchaseDate: string;
+  _id: string; orderNumber: string; pricePaid: number; purchaseDate: string; createdAt: string;
   paymentStatus: string; orderStatus: string;
   items: OrderItem[];
   product?: { name: string; durationValue?: number; durationType?: string };
@@ -213,7 +213,7 @@ export default function TransactionsPage() {
                 <div className="inv-title-block">
                   <div className="inv-title">TAX INVOICE</div>
                   <div className="inv-meta-row"><span>Invoice #</span><strong>{invoiceOrder.orderNumber}</strong></div>
-                  <div className="inv-meta-row"><span>Date</span><strong>{fmtDate(invoiceOrder.purchaseDate)}</strong></div>
+                  <div className="inv-meta-row"><span>Date</span><strong>{fmtDate(invoiceOrder.createdAt)}</strong></div>
                 </div>
               </div>
               <div className="inv-divider" />
