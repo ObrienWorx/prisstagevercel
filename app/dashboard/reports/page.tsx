@@ -23,6 +23,7 @@ interface Report {
   featured: boolean;
   publishedAt?: string | null;
   pdfUrl: string;
+  customPageHtml: string;
   metaTitle: string; metaDescription: string; metaImage: string;
   createdAt: string;
 }
@@ -46,6 +47,7 @@ const empty = {
   featured: false,
   publishedAt: '',
   pdfUrl: '',
+  customPageHtml: '',
   metaTitle: '', metaDescription: '', metaImage: '',
 };
 
@@ -230,6 +232,7 @@ export default function ReportsPage() {
       featured: item.featured ?? false,
       publishedAt: toLocalDateTimeInput(item.publishedAt ?? item.createdAt),
       pdfUrl: item.pdfUrl || '',
+      customPageHtml: item.customPageHtml || '',
       metaTitle: item.metaTitle, metaDescription: item.metaDescription, metaImage: item.metaImage,
     });
     setErr(''); setShowModal(true);
@@ -575,6 +578,23 @@ export default function ReportsPage() {
                   <div className="col-12">
                     <label className="form-label">PDF URL <span className="text-muted" style={{ fontSize: 12, fontWeight: 400 }}>(if set, PDF is shown instead of content)</span></label>
                     <input className="form-control" placeholder="https://..." value={form.pdfUrl} onChange={(e) => setForm(prev => ({ ...prev, pdfUrl: e.target.value }))} />
+                  </div>
+
+                  <div className="col-12">
+                    <label className="form-label">
+                      Custom Page HTML
+                      <span className="text-muted ms-2" style={{ fontSize: 12, fontWeight: 400 }}>
+                        (optional — if set, this HTML is shown as the full report page; PDF/Content are ignored)
+                      </span>
+                    </label>
+                    <textarea
+                      className="form-control font-monospace"
+                      rows={10}
+                      placeholder="<div>...</div>"
+                      value={form.customPageHtml}
+                      onChange={(e) => setForm(prev => ({ ...prev, customPageHtml: e.target.value }))}
+                      style={{ fontSize: 13 }}
+                    />
                   </div>
 
                   <div className="col-12">

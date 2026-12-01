@@ -208,6 +208,102 @@ export default async function ReportSlugPage({ params }: P) {
   const sidebarCategories = allReportCats.map((c: any) => ({ name: c.name, slug: c.slug, href: `/${c.slug}`, icon: c.icon }));
   const sidebarLatest = latestReports.map((r: any) => ({ _id: r._id.toString(), title: r.title, featuredImage: r.featuredImage, href: `/reports/${r.slug}` }));
 
+  // Custom HTML page — full-width, no sidebar, no access gate
+  if (report.customPageHtml) {
+    return (
+      <SiteLayout>
+        <div dangerouslySetInnerHTML={{ __html: report.customPageHtml }} />
+      </SiteLayout>
+    );
+  }
+
+  const subscribeBox = !hasAccess && (
+    <div className="mt-4">
+      {!isLoggedIn && (
+        <div className="mb-3">
+          <SidebarLoginForm redirectPath={`/reports/${report.slug}`} />
+        </div>
+      )}
+
+      {(report.product?.saleOverBanner || report.product?.saleBanner) && (
+        <div className="mb-3">
+          <img
+            src={
+              report.product.saleEndDate && new Date(report.product.saleEndDate) < new Date()
+                ? (report.product.saleOverBanner || report.product.saleBanner)
+                : (report.product.saleBanner || report.product.saleOverBanner)
+            }
+            alt={`${report.product.name} promotion`}
+            className="img-fluid w-100 rounded-3 d-block"
+          />
+        </div>
+      )}
+
+      {report.product ? (
+        <div className="text-white rounded-3 p-4" style={{ background: 'linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%)' }}>
+          {report.product.featuredImage && (
+            <img src={report.product.featuredImage} alt={report.product.name} className="img-fluid w-100 rounded-2 mb-3" style={{ maxHeight: 120, objectFit: 'cover' }} />
+          )}
+          <div className="text-uppercase fw-bold text-info mb-2" style={{ fontSize: 11, letterSpacing: 1 }}>
+            {isLoggedIn ? 'Upgrade to access' : 'Required subscription'}
+          </div>
+          <div className="fw-bold fs-5 mb-2">{report.product.name}</div>
+
+          {report.product.shortDescription && (
+            <div className="small text-white-50 mb-3">{report.product.shortDescription}</div>
+          )}
+
+          {report.product.features?.length > 0 && (
+            <ul className="list-unstyled d-flex flex-column gap-1 mb-3">
+              {report.product.features.slice(0, 4).map((f: string, i: number) => (
+                <li key={i} className="small text-white-50 d-flex gap-2 align-items-start">
+                  <span className="text-success flex-shrink-0">✓</span> {f}
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <div className="d-flex align-items-baseline gap-2 mb-3">
+            {report.product.salePrice != null && report.product.salePrice < report.product.regularPrice ? (
+              <>
+                <span className="fw-bold fs-4 text-success">A${report.product.salePrice.toFixed(2)}</span>
+                <span className="text-white-50 text-decoration-line-through">A${report.product.regularPrice.toFixed(2)}</span>
+              </>
+            ) : (
+              <span className="fw-bold fs-4 text-info">A${(report.product.regularPrice || 0).toFixed(2)}</span>
+            )}
+            <span className="small text-white-50">/ {report.product.durationValue} {report.product.durationType}</span>
+          </div>
+
+          {report.product.riskRating && (
+            <div className="d-flex align-items-center gap-2 small mb-3">
+              <span className="text-white-50">Risk:</span>
+              <span className={`badge rounded-pill ${report.product.riskRating === 'Low' ? 'text-bg-success' : report.product.riskRating === 'Medium' ? 'text-bg-warning' : 'text-bg-danger'}`}>
+                {report.product.riskRating}
+              </span>
+            </div>
+          )}
+
+          <Link href={`/subscribe/${report.product.slug}`} className="btn btn-primary w-100 fw-bold">
+            Subscribe Now →
+          </Link>
+        </div>
+      ) : (
+        <div className="text-white rounded-3 p-4" style={{ background: 'linear-gradient(135deg, #1e3a5f, #0f4c81)' }}>
+          <div className="fw-semibold text-info mb-2">
+            {isLoggedIn ? 'Upgrade to access' : 'Subscribe to read'}
+          </div>
+          <div className="small text-white-50 mb-3">
+            Get access to all research reports with any PristineGaze subscription.
+          </div>
+          <Link href="/subscribe" className="btn btn-primary w-100 fw-bold">
+            View Plans →
+          </Link>
+        </div>
+      )}
+    </div>
+  );
+
   return (
     <SiteLayout>
       <div className="text-white py-5" style={{ background: 'linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%)' }}>
@@ -299,99 +395,12 @@ export default async function ReportSlugPage({ params }: P) {
                   </div>
                 </div>
               )}
+
+              {subscribeBox}
             </div>
 
             <div className="col-lg-3 d-none d-lg-block">
               <div className="position-sticky" style={{ top: 80 }}>
-                {!hasAccess && (
-                  <>
-                    {!isLoggedIn && (
-                      <div className="mb-3">
-                        <SidebarLoginForm redirectPath={`/reports/${report.slug}`} />
-                      </div>
-                    )}
-
-                    {(report.product?.saleOverBanner || report.product?.saleBanner) && (
-                      <div className="mb-3">
-                        <img
-                          src={
-                            report.product.saleEndDate && new Date(report.product.saleEndDate) < new Date()
-                              ? (report.product.saleOverBanner || report.product.saleBanner)
-                              : (report.product.saleBanner || report.product.saleOverBanner)
-                          }
-                          alt={`${report.product.name} promotion`}
-                          className="img-fluid w-100 rounded-3 d-block"
-                        />
-                      </div>
-                    )}
-
-                    {report.product ? (
-                      <div className="text-white rounded-3 p-4" style={{ background: 'linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%)' }}>
-                        {report.product.featuredImage && (
-                          <img src={report.product.featuredImage} alt={report.product.name} className="img-fluid w-100 rounded-2 mb-3" style={{ maxHeight: 120, objectFit: 'cover' }} />
-                        )}
-                        <div className="text-uppercase fw-bold text-info mb-2" style={{ fontSize: 11, letterSpacing: 1 }}>
-                          {isLoggedIn ? 'Upgrade to access' : 'Required subscription'}
-                        </div>
-                        <div className="fw-bold fs-5 mb-2">{report.product.name}</div>
-
-                        {report.product.shortDescription && (
-                          <div className="small text-white-50 mb-3">
-                            {report.product.shortDescription}
-                          </div>
-                        )}
-
-                        {report.product.features?.length > 0 && (
-                          <ul className="list-unstyled d-flex flex-column gap-1 mb-3">
-                            {report.product.features.slice(0, 4).map((f: string, i: number) => (
-                              <li key={i} className="small text-white-50 d-flex gap-2 align-items-start">
-                                <span className="text-success flex-shrink-0">✓</span> {f}
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-
-                        <div className="d-flex align-items-baseline gap-2 mb-3">
-                          {report.product.salePrice != null && report.product.salePrice < report.product.regularPrice ? (
-                            <>
-                              <span className="fw-bold fs-4 text-success">A${report.product.salePrice.toFixed(2)}</span>
-                              <span className="text-white-50 text-decoration-line-through">A${report.product.regularPrice.toFixed(2)}</span>
-                            </>
-                          ) : (
-                            <span className="fw-bold fs-4 text-info">A${(report.product.regularPrice || 0).toFixed(2)}</span>
-                          )}
-                          <span className="small text-white-50">/ {report.product.durationValue} {report.product.durationType}</span>
-                        </div>
-
-                        {report.product.riskRating && (
-                          <div className="d-flex align-items-center gap-2 small mb-3">
-                            <span className="text-white-50">Risk:</span>
-                            <span className={`badge rounded-pill ${report.product.riskRating === 'Low' ? 'text-bg-success' : report.product.riskRating === 'Medium' ? 'text-bg-warning' : 'text-bg-danger'}`}>
-                              {report.product.riskRating}
-                            </span>
-                          </div>
-                        )}
-
-                        <Link href={`/subscribe/${report.product.slug}`} className="btn btn-primary w-100 fw-bold">
-                          Subscribe Now →
-                        </Link>
-                      </div>
-                    ) : (
-                      <div className="text-white rounded-3 p-4" style={{ background: 'linear-gradient(135deg, #1e3a5f, #0f4c81)' }}>
-                        <div className="fw-semibold text-info mb-2">
-                          {isLoggedIn ? 'Upgrade to access' : 'Subscribe to read'}
-                        </div>
-                        <div className="small text-white-50 mb-3">
-                          Get access to all research reports with any PristineGaze subscription.
-                        </div>
-                        <Link href="/subscribe" className="btn btn-primary w-100 fw-bold">
-                          View Plans →
-                        </Link>
-                      </div>
-                    )}
-                  </>
-                )}
-
                 <SaleSidebarWidget memberOnly={true} />
                 <ReportSidebar
                   latestItems={sidebarLatest}
