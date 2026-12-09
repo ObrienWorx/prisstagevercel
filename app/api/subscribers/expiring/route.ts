@@ -17,20 +17,15 @@ export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const page   = Math.max(1, parseInt(searchParams.get('page')  || '1', 10));
   const limit  = Math.min(100, Math.max(1, parseInt(searchParams.get('limit') || String(PER_PAGE), 10)));
-  const filter = searchParams.get('filter') || 'all'; // all | soon | expired
+  const filter = searchParams.get('filter') || 'all'; // all | soon | expired | all-expired
   const search = (searchParams.get('search') || '').trim();
 
   const now = new Date();
   const oneMonthLater = new Date(now);
   oneMonthLater.setMonth(oneMonthLater.getMonth() + 1);
 
-  let dateMatch: Record<string, unknown>;
-  if (filter === 'soon')         dateMatch = { expiryDate: { $gt: now, $lte: oneMonthLater } };
-  else if (filter === 'expired') dateMatch = { expiryDate: { $lte: now } };
-  else                           dateMatch = { expiryDate: { $lte: oneMonthLater } };
-
-  const pipeline: PipelineStage[] = [
-    { $match: dateMatch },
+  // Shared join stages reused by both pipeline shapes
+  const joinStages: PipelineStage[] = [
     {
       $lookup: {
         from: 'subscribers',
@@ -51,21 +46,17 @@ export async function GET(req: NextRequest) {
     { $unwind: { path: '$productArr', preserveNullAndEmptyArrays: true } },
   ];
 
-  if (search) {
-    const rx = escapeRegex(search);
-    pipeline.push({
-      $match: {
-        $or: [
-          { 'subscriberArr.name':  { $regex: rx, $options: 'i' } },
-          { 'subscriberArr.email': { $regex: rx, $options: 'i' } },
-          { 'subscriberArr.phone': { $regex: rx, $options: 'i' } },
-        ],
-      },
-    });
-  }
+  const searchStage = (rx: string): PipelineStage => ({
+    $match: {
+      $or: [
+        { 'subscriberArr.name':  { $regex: rx, $options: 'i' } },
+        { 'subscriberArr.email': { $regex: rx, $options: 'i' } },
+        { 'subscriberArr.phone': { $regex: rx, $options: 'i' } },
+      ],
+    },
+  });
 
-  // Group by subscriber — collect all matching products per user
-  pipeline.push({
+  const groupStage: PipelineStage = {
     $group: {
       _id: '$subscriberArr._id',
       subscriber: {
@@ -86,14 +77,36 @@ export async function GET(req: NextRequest) {
           isActive:   '$isActive',
         },
       },
-      // earliest urgent date used for sorting
       minExpiryDate: { $min: '$expiryDate' },
+      maxExpiryDate: { $max: '$expiryDate' },
     },
-  });
+  };
 
-  // expired: most recently expired first; soon/all: soonest expiry first
-  const sortDir = filter === 'expired' ? -1 : 1;
-  pipeline.push({ $sort: { minExpiryDate: sortDir } });
+  let pipeline: PipelineStage[];
+
+  if (filter === 'all-expired') {
+    // Subscribers where every single product they have is expired (maxExpiryDate <= now)
+    pipeline = [
+      ...joinStages,
+      ...(search ? [searchStage(escapeRegex(search))] : []),
+      groupStage,
+      { $match: { maxExpiryDate: { $lte: now } } },
+      { $sort: { maxExpiryDate: -1 } },
+    ];
+  } else {
+    let dateMatch: Record<string, unknown>;
+    if (filter === 'soon')         dateMatch = { expiryDate: { $gt: now, $lte: oneMonthLater } };
+    else if (filter === 'expired') dateMatch = { expiryDate: { $lte: now } };
+    else                           dateMatch = { expiryDate: { $lte: oneMonthLater } };
+
+    pipeline = [
+      { $match: dateMatch },
+      ...joinStages,
+      ...(search ? [searchStage(escapeRegex(search))] : []),
+      groupStage,
+      { $sort: { minExpiryDate: filter === 'expired' ? -1 : 1 } },
+    ];
+  }
 
   const countResult = await UserProduct.aggregate([...pipeline, { $count: 'total' }]);
   const total = countResult[0]?.total ?? 0;

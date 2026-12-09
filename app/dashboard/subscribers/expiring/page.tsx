@@ -5,7 +5,7 @@ import Pagination from '@/components/Pagination';
 
 const PER_PAGE = 20;
 
-type FilterType = 'all' | 'soon' | 'expired';
+type FilterType = 'all' | 'soon' | 'expired' | 'all-expired';
 
 interface ExpiringProduct {
   _id: string;
@@ -107,9 +107,10 @@ export default function AboutToExpirePage() {
   };
 
   const FILTERS: { key: FilterType; label: string }[] = [
-    { key: 'all',     label: 'All' },
-    { key: 'soon',    label: 'Expires Soon' },
-    { key: 'expired', label: 'Expired' },
+    { key: 'all',         label: 'All' },
+    { key: 'soon',        label: 'Expires Soon' },
+    { key: 'expired',     label: 'Expired' },
+    { key: 'all-expired', label: 'All Products Expired' },
   ];
 
   return (
