@@ -33,7 +33,7 @@ interface Product {
   memberSale?: boolean;
   popularBadgeText?: string;
   bundledProducts?: string[];
-  metaTitle: string; metaDescription: string; metaImage: string; customPageHtml: string;
+  metaTitle: string; metaDescription: string; metaImage: string; customPageHtml: string; customHeadHtml: string;
 }
 
 const RISK_COLORS: Record<string, { bg: string; color: string }> = {
@@ -60,7 +60,7 @@ const empty = {
   memberSale: false,
   popularBadgeText: '',
   bundledProducts: [] as string[],
-  metaTitle: '', metaDescription: '', metaImage: '', customPageHtml: '',
+  metaTitle: '', metaDescription: '', metaImage: '', customPageHtml: '', customHeadHtml: '',
 };
 
 // Show stored UTC date as Sydney local time in the datetime-local input
@@ -151,7 +151,7 @@ export default function ProductsPage() {
       memberSale: item.memberSale ?? false,
       popularBadgeText: item.popularBadgeText ?? '',
       bundledProducts: (item.bundledProducts ?? []).map(String),
-      metaTitle: item.metaTitle ?? '', metaDescription: item.metaDescription ?? '', metaImage: item.metaImage ?? '', customPageHtml: item.customPageHtml ?? '',
+      metaTitle: item.metaTitle ?? '', metaDescription: item.metaDescription ?? '', metaImage: item.metaImage ?? '', customPageHtml: item.customPageHtml ?? '', customHeadHtml: item.customHeadHtml ?? '',
     });
     setSalePeriodOpen(false);
     setErr(''); setShowModal(true);
@@ -633,6 +633,11 @@ export default function ProductsPage() {
                   </div>
 
                   <div className="col-12"><hr className="my-1" /><div className="form-section-title">Custom Sale Page (optional)</div></div>
+                  <div className="col-12">
+                    <label className="form-label">Custom Head HTML</label>
+                    <small className="text-muted d-block mb-1">Injected into &lt;head&gt; on the custom page — use for conversion tracking pixels, scripts, or styles.</small>
+                    <textarea className="form-control font-monospace" rows={5} value={form.customHeadHtml} onChange={(e) => setForm({ ...form, customHeadHtml: e.target.value })} placeholder="e.g. <script>...</script> or <meta ...>" />
+                  </div>
                   <div className="col-12">
                     <label className="form-label">Custom Page HTML</label>
                     <small className="text-muted d-block mb-1">If set, this HTML replaces the entire product page. Leave blank to use the default layout.</small>

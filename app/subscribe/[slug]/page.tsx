@@ -2,6 +2,7 @@ import connectDB from '@/lib/mongoose';
 import Product from '@/models/Product';
 import SiteLayout from '@/components/SiteLayout';
 import PurchaseCard from '@/components/PurchaseCard';
+import CustomHead from '@/components/CustomHead';
 import SaleCountdownBanner from '@/components/SaleCountdownBanner';
 import { notFound } from 'next/navigation';
 
@@ -38,6 +39,7 @@ type ProductDoc = {
   riskRating?: string;
   memberSale?: boolean;
   customPageHtml?: string;
+  customHeadHtml?: string;
 };
 
 const SALE_OFFER_SUFFIX = '-limited-sale-offer';
@@ -129,6 +131,7 @@ export default async function ProductDetailPage({ params }: P) {
   if (p.customPageHtml) {
     return (
       <SiteLayout>
+        {p.customHeadHtml && <CustomHead html={p.customHeadHtml} />}
         <div dangerouslySetInnerHTML={{ __html: p.customPageHtml }} />
         <div className="site-section">
           <div className="container">
