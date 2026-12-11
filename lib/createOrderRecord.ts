@@ -2,7 +2,9 @@ import Order from '@/models/Order';
 import Transaction from '@/models/Transaction';
 import UserProduct from '@/models/UserProduct';
 import Product from '@/models/Product';
+import Subscriber from '@/models/Subscriber';
 import { calculateExpiryDate } from './orderHelpers';
+import { sendInvoiceEmail } from './email';
 
 interface CreateOrderInput {
   subscriberId: string;
@@ -90,6 +92,27 @@ export async function createOrderRecord({
       }))
     );
   }
+
+  // Send welcome + invoice email (non-blocking)
+  try {
+    const sub = await Subscriber.findById(subscriberId).select('name email phone').lean() as { name?: string; email?: string; phone?: string } | null;
+    if (sub?.email) {
+      await sendInvoiceEmail(sub.email, {
+        orderNumber: order.orderNumber,
+        invoiceDate: order.createdAt ?? purchaseDate,
+        billTo: { name: sub.name || '', email: sub.email, phone: sub.phone },
+        items: [{
+          name: product.name,
+          durationValue: product.durationValue,
+          durationType: product.durationType,
+          startDate: start,
+          expiryDate: expiry,
+          pricePaid,
+        }],
+        total: pricePaid,
+      });
+    }
+  } catch { /* email failure must not fail the order */ }
 
   return order;
 }
