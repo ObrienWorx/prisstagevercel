@@ -1,7 +1,7 @@
 import nodemailer from 'nodemailer';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { generateInvoicePdf, type InvoicePdfData } from './generateInvoicePdf';
+import type { InvoicePdfData } from './generateInvoicePdf';
 
 const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST || 'smtp.gmail.com',
@@ -257,13 +257,6 @@ export async function sendInvoiceEmail(to: string, invoice: InvoicePdfData) {
 
   const text = `Dear ${invoice.billTo.name},\n\nWelcome to Pristine Gaze! We're delighted to have you onboard.\n\nYour Subscription Overview:\n${productLines}\n\nAccess your reports at: https://pristinegaze.com.au/member-account\n\nPlease find your invoice attached.\n\nBest regards,\nTeam Pristine Gaze\nsupport@pristinegaze.com.au | +61 489 990 844`;
 
-  let pdfBuffer: Buffer | undefined;
-  try {
-    pdfBuffer = await generateInvoicePdf(invoice);
-  } catch {
-    // send email without attachment if PDF generation fails
-  }
-
   await transporter.sendMail({
     from: process.env.SMTP_FROM || 'PristineGaze <no-reply@pristinegaze.com.au>',
     to,
@@ -271,8 +264,5 @@ export async function sendInvoiceEmail(to: string, invoice: InvoicePdfData) {
     subject: `Welcome to Pristine Gaze – Invoice #${invoice.orderNumber}`,
     html,
     text,
-    ...(pdfBuffer && {
-      attachments: [{ filename: `Invoice-${invoice.orderNumber}.pdf`, content: pdfBuffer, contentType: 'application/pdf' }],
-    }),
   });
 }
