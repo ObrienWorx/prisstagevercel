@@ -57,7 +57,7 @@ export async function POST(req: NextRequest) {
   await connectDB();
 
   const body = await req.json();
-  const { subscriberId, paymentStatus, orderStatus, paymentGateway, notes, sellingPrice } = body;
+  const { subscriberId, paymentStatus, orderStatus, paymentGateway, notes, sellingPrice, invoiceDate } = body;
 
   if (!subscriberId) return errorResponse('Subscriber is required');
 
@@ -123,7 +123,9 @@ export async function POST(req: NextRequest) {
     durationValue: r.dv,
     durationType: r.dt,
   }));
-  await Order.collection.updateOne({ _id: order._id }, { $set: { items: itemsPayload } });
+  const orderUpdate: Record<string, unknown> = { items: itemsPayload };
+  if (invoiceDate) orderUpdate.createdAt = new Date(invoiceDate);
+  await Order.collection.updateOne({ _id: order._id }, { $set: orderUpdate });
 
   const isActive = order.orderStatus === 'completed';
   const granted = new Set<string>();

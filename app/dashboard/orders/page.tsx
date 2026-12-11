@@ -113,7 +113,7 @@ export default function OrdersPage() {
   const [total, setTotal] = useState(0);
   const [pages, setPages] = useState(1);
 
-  const [cForm, setCForm] = useState({ subscriberId: '', paymentStatus: 'completed', orderStatus: 'completed', paymentGateway: 'Manual', notes: '', sellingPrice: '' });
+  const [cForm, setCForm] = useState({ subscriberId: '', paymentStatus: 'completed', orderStatus: 'completed', paymentGateway: 'Manual', notes: '', sellingPrice: '', invoiceDate: TODAY });
   const [lines, setLines] = useState<LineItem[]>([defaultLine()]);
   const [eForm, setEForm] = useState({ paymentStatus: 'completed', orderStatus: 'completed', notes: '' });
   const [lineWarnings, setLineWarnings] = useState<Record<number, string>>({});
@@ -195,7 +195,7 @@ export default function OrdersPage() {
 
   const openCreate = () => {
     setShowCreate(true); setErr('');
-    setCForm({ subscriberId: '', paymentStatus: 'completed', orderStatus: 'completed', paymentGateway: 'Manual', notes: '', sellingPrice: '' });
+    setCForm({ subscriberId: '', paymentStatus: 'completed', orderStatus: 'completed', paymentGateway: 'Manual', notes: '', sellingPrice: '', invoiceDate: TODAY });
     setLines([defaultLine()]);
     setLineWarnings({});
   };
@@ -210,6 +210,7 @@ export default function OrdersPage() {
         body: JSON.stringify({
           ...cForm,
           sellingPrice: cForm.sellingPrice !== '' ? parseFloat(cForm.sellingPrice) : undefined,
+          invoiceDate: cForm.invoiceDate || undefined,
           products: lines.map(l => ({
             productId: l.productId,
             pricePaid: parseFloat(l.pricePaid) || 0,
@@ -415,6 +416,18 @@ export default function OrdersPage() {
                         Invoice will show A${parseFloat(cForm.sellingPrice).toFixed(2)} instead of the price paid total.
                       </div>
                     )}
+                  </div>
+                  <div className="col-md-3">
+                    <label className="form-label fw-semibold">
+                      Invoice Date
+                      <span className="text-muted fw-normal ms-1" style={{ fontSize: 12 }}>— appears on invoice</span>
+                    </label>
+                    <input
+                      type="date"
+                      className="form-control"
+                      value={cForm.invoiceDate}
+                      onChange={e => setCForm({ ...cForm, invoiceDate: e.target.value })}
+                    />
                   </div>
                 </div>
 
