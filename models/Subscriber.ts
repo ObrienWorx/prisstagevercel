@@ -20,7 +20,7 @@ const SubscriberSchema = new Schema<ISubscriber>(
     email: { type: String, required: [true, 'Email is required'], unique: true, lowercase: true, trim: true },
     password: { type: String, minlength: 6 },
     plainPassword: { type: String },
-    phone: { type: String, default: '', trim: true },
+    phone: { type: String, required: [true, 'Phone is required'], trim: true },
     isActive: { type: Boolean, default: true },
     isEmailVerified: { type: Boolean, default: false },
   },

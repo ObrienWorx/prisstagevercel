@@ -32,7 +32,7 @@ export async function POST(req: NextRequest) {
         email,
         password: tempPassword,
         plainPassword: tempPassword,
-        phone: '',
+        phone: 'N/A',
         isActive: true,
         isEmailVerified: false,
       });

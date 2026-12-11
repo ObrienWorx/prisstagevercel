@@ -67,12 +67,13 @@ export async function POST(req: NextRequest) {
     if (!subscriber) {
       isNewAccount = true;
       const tempPassword = crypto.randomBytes(12).toString('hex');
+      const payerPhone = payer?.phone?.phone_number?.national_number || '';
       subscriber = await Subscriber.create({
         name,
         email,
         password: tempPassword,
         plainPassword: tempPassword,
-        phone: '',
+        phone: payerPhone || 'N/A',
         isActive: true,
         isEmailVerified: true, // PayPal verified email
       });
