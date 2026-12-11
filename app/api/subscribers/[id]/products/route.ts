@@ -4,9 +4,11 @@ import UserProduct from '@/models/UserProduct';
 import Product from '@/models/Product';
 import Order from '@/models/Order';
 import Transaction from '@/models/Transaction';
+import Subscriber from '@/models/Subscriber';
 import { requireAdmin } from '@/middleware/authMiddleware';
 import { successResponse, errorResponse } from '@/lib/apiResponse';
 import { calculateExpiryDate } from '@/lib/orderHelpers';
+import { sendInvoiceEmail } from '@/lib/email';
 
 type P = { params: Promise<{ id: string }> };
 
@@ -100,6 +102,27 @@ export async function POST(req: NextRequest, { params }: P) {
       granted.add(bundledId);
     }
   }
+
+  // Send welcome + invoice email (non-blocking)
+  try {
+    const sub = await Subscriber.findById(id).select('name email phone').lean() as { name?: string; email?: string; phone?: string } | null;
+    if (sub?.email) {
+      await sendInvoiceEmail(sub.email, {
+        orderNumber: order.orderNumber,
+        invoiceDate: order.createdAt ?? new Date(),
+        billTo: { name: sub.name || '', email: sub.email, phone: sub.phone },
+        items: resolved.map(r => ({
+          name: r.prod.name,
+          durationValue: r.dv,
+          durationType: r.dt,
+          startDate: r.start,
+          expiryDate: r.expiry,
+          pricePaid: r.price,
+        })),
+        total: totalPrice,
+      });
+    }
+  } catch { /* email failure must not fail the order */ }
 
   return successResponse(
     { orderId: order._id, orderNumber: order.orderNumber, count: resolved.length },

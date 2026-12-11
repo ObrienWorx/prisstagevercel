@@ -9,6 +9,7 @@ import UserProduct from '@/models/UserProduct';
 import { requireAdmin } from '@/middleware/authMiddleware';
 import { successResponse, errorResponse, paginatedResponse, escapeRegex } from '@/lib/apiResponse';
 import { calculateExpiryDate } from '@/lib/orderHelpers';
+import { sendInvoiceEmail } from '@/lib/email';
 
 export async function GET(req: NextRequest) {
   const { error } = await requireAdmin(req);
@@ -171,9 +172,31 @@ export async function POST(req: NextRequest) {
   }
 
   const populated = await Order.findById(order._id)
-    .populate('subscriber', 'name email')
+    .populate('subscriber', 'name email phone')
     .populate('product', 'name')
     .populate('items.product', 'name');
+
+  // Send welcome + invoice email (non-blocking — don't fail the order if email fails)
+  try {
+    const sub = populated?.subscriber as { name?: string; email?: string; phone?: string } | null;
+    if (sub?.email) {
+      const invoiceDateVal = invoiceDate ? new Date(invoiceDate) : (order.createdAt ?? new Date());
+      await sendInvoiceEmail(sub.email, {
+        orderNumber: order.orderNumber,
+        invoiceDate: invoiceDateVal,
+        billTo: { name: sub.name || '', email: sub.email, phone: sub.phone },
+        items: resolved.map(r => ({
+          name: r.prod.name,
+          durationValue: r.dv,
+          durationType: r.dt,
+          startDate: r.start,
+          expiryDate: r.expiry,
+          pricePaid: r.price,
+        })),
+        total: sellingPrice !== undefined && sellingPrice !== '' ? Number(sellingPrice) : totalPrice,
+      });
+    }
+  } catch { /* email failure must not fail the order */ }
 
   return successResponse(populated, 'Order created', 201);
 }
