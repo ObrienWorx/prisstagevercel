@@ -14,6 +14,9 @@ const noIndexHeader = [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }];
 const nextConfig: NextConfig = {
   transpilePackages: ['ckeditor5', '@ckeditor/ckeditor5-react'],
   allowedDevOrigins: ['169.254.51.5'],
+  turbopack: {
+    root: __dirname,
+  },
   async headers() {
     return [
       { source: '/(.*)', headers: securityHeaders },

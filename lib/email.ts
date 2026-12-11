@@ -1,7 +1,13 @@
 import nodemailer from 'nodemailer';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import type { InvoicePdfData } from './generateInvoicePdf';
+export interface InvoicePdfData {
+  orderNumber: string;
+  invoiceDate: Date | string;
+  billTo: { name: string; email: string; phone?: string };
+  items: { name: string; durationValue: number; durationType: string; startDate: Date | string; expiryDate: Date | string; pricePaid: number }[];
+  total: number;
+}
 
 const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST || 'smtp.gmail.com',
