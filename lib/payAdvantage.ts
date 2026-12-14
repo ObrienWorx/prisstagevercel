@@ -118,6 +118,7 @@ export async function createIframeUrl(opts: CreateIframeOptions): Promise<string
 }
 
 export interface PaChargeDetail {
+  Code?: string;
   ChargeStatus?: string;
   ExternalID?: string;
   Payment?: {
@@ -128,12 +129,19 @@ export interface PaChargeDetail {
   CustomerPaymentAccount?: { Code?: string };
 }
 
-/** Verify a completed charge by its code — used in capture routes. */
-export async function verifyCharge(chargeCode: string): Promise<PaChargeDetail> {
-  const res = await api('GET', `/credit_card_charges/${encodeURIComponent(chargeCode)}`);
+/**
+ * Verify a charge via GET /credit_cards/{cardCode}/charges (list for that saved card),
+ * then find the entry matching chargeCode.
+ */
+export async function verifyCharge(chargeCode: string, cardCode: string): Promise<PaChargeDetail> {
+  const res = await api('GET', `/credit_cards/${encodeURIComponent(cardCode)}/charges`);
   if (!res.ok) {
     const err = await res.text();
     throw new Error(`Pay Advantage charge lookup failed (${res.status}): ${err}`);
   }
-  return res.json() as Promise<PaChargeDetail>;
+  const data = await res.json();
+  const records: PaChargeDetail[] = data.Records ?? [];
+  const charge = records.find((r: any) => (r.Code ?? r.code) === chargeCode);
+  if (!charge) throw new Error(`Charge ${chargeCode} not found for card ${cardCode}`);
+  return charge;
 }

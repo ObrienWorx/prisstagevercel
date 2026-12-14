@@ -183,11 +183,11 @@ function GuestCheckoutContent() {
         if (detail.status === 'success') {
           setMsg('Processing payment...');
           const chargeCode = detail.code ?? '';
-          const externalId = detail.externalID ?? detail.externalId ?? '';
+          const cardCode = detail.customerPaymentAccount?.code ?? '';
           const res = await fetch('/api/checkout/guest/payadvantage/capture', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ chargeCode, externalId, checkoutToken: paCheckoutToken }),
+            body: JSON.stringify({ chargeCode, cardCode, checkoutToken: paCheckoutToken }),
           });
           const d = await res.json();
           if (d.success) {

@@ -9,8 +9,8 @@ import { signSubscriberToken } from '@/lib/subscriberJwt';
 import { successResponse, errorResponse } from '@/lib/apiResponse';
 
 export async function POST(req: NextRequest) {
-  const { chargeCode, checkoutToken } = await req.json();
-  if (!chargeCode || !checkoutToken) return errorResponse('chargeCode and checkoutToken required');
+  const { chargeCode, cardCode, checkoutToken } = await req.json();
+  if (!chargeCode || !cardCode || !checkoutToken) return errorResponse('chargeCode, cardCode and checkoutToken required');
 
   await connectDB();
 
@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
 
   // Server-side charge verification
   try {
-    const charge = await verifyCharge(chargeCode);
+    const charge = await verifyCharge(chargeCode, cardCode);
     console.log('[PA guest capture] chargeCode:', chargeCode, 'charge:', JSON.stringify(charge));
     if ((charge.ChargeStatus ?? '').toLowerCase() !== 'approved') {
       return errorResponse(`Payment not approved (status: ${charge.ChargeStatus ?? 'null'})`, 400);

@@ -158,11 +158,11 @@ function CheckoutContent() {
         if (detail.status === 'success') {
           setMsg('Processing payment...');
           const chargeCode = detail.code ?? '';
-          const externalId = detail.externalID ?? detail.externalId ?? '';
+          const cardCode = detail.customerPaymentAccount?.code ?? '';
           const res = await fetch('/api/checkout/payadvantage/capture', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-            body: JSON.stringify({ chargeCode, externalId, checkoutToken: paCheckoutToken }),
+            body: JSON.stringify({ chargeCode, cardCode, checkoutToken: paCheckoutToken }),
           });
           const d = await res.json();
           if (d.success) { router.push('/user/dashboard?success=1'); }
