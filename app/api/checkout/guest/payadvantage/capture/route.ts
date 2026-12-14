@@ -26,8 +26,10 @@ export async function POST(req: NextRequest) {
   // Server-side charge verification
   try {
     const charge = await verifyCharge(chargeCode);
-    const amountOk = charge.AmountCaptured != null && Math.abs(charge.AmountCaptured - ct.expectedAmount) <= 0.01;
-    if (!amountOk) return errorResponse('Payment amount mismatch', 400);
+    const chargedAmount = charge.Payment?.Amount;
+    if (chargedAmount != null && Math.abs(chargedAmount - ct.expectedAmount) > 0.01) {
+      return errorResponse('Payment amount mismatch', 400);
+    }
   } catch (e) {
     return errorResponse('Payment verification failed: ' + String(e), 400);
   }

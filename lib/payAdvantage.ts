@@ -118,11 +118,14 @@ export async function createIframeUrl(opts: CreateIframeOptions): Promise<string
 }
 
 export interface PaChargeDetail {
-  Code?: string;
+  ChargeStatus?: string;
   ExternalID?: string;
-  AmountCaptured?: number;
-  Status?: string;
-  CustomerCode?: string;
+  Payment?: {
+    Amount?: number;
+    AmountIncFees?: number;
+    FailReason?: string;
+  };
+  CustomerPaymentAccount?: { Code?: string };
 }
 
 /** Verify a completed charge by its code — used in capture routes. */
