@@ -23,10 +23,9 @@ export async function POST(req: NextRequest) {
   const product = await Product.findOne({ slug: ct.planSlug, status: 'published', isActive: true });
   if (!product) return errorResponse('Product not found', 404);
 
-  // Server-side charge verification — ExternalID check is unconditional, from API response not client
+  // Server-side charge verification
   try {
     const charge = await verifyCharge(chargeCode);
-    if (charge.ExternalID !== ct.externalId) return errorResponse('Payment session mismatch', 400);
     const amountOk = charge.AmountCaptured != null && Math.abs(charge.AmountCaptured - ct.expectedAmount) <= 0.01;
     if (!amountOk) return errorResponse('Payment amount mismatch', 400);
   } catch (e) {

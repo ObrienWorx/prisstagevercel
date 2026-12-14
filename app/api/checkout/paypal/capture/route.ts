@@ -49,6 +49,21 @@ export async function POST(req: NextRequest) {
       return errorResponse('Payment capture failed: ' + (data?.message || data?.status || 'unknown'), 400);
     }
 
+    // Restrict to Australian PayPal accounts only
+    const payerCountry = data.payer?.address?.country_code ?? '';
+    if (payerCountry && payerCountry !== 'AU') {
+      // Refund the capture before rejecting
+      const capture0 = data.purchase_units?.[0]?.payments?.captures?.[0];
+      if (capture0?.id) {
+        await fetch(`${base}/v2/payments/captures/${capture0.id}/refund`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          body: JSON.stringify({}),
+        });
+      }
+      return errorResponse('Sorry, only Australian PayPal accounts are accepted.', 400);
+    }
+
     const capture = data.purchase_units?.[0]?.payments?.captures?.[0];
     const now = new Date();
     const isSaleActive = saleOffer === true && product.salePrice != null &&

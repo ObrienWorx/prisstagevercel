@@ -41,6 +41,21 @@ export async function POST(req: NextRequest) {
     }
 
     const payer = data.payer;
+
+    // Restrict to Australian PayPal accounts only
+    const payerCountry = payer?.address?.country_code ?? '';
+    if (payerCountry && payerCountry !== 'AU') {
+      const capture0 = data.purchase_units?.[0]?.payments?.captures?.[0];
+      if (capture0?.id) {
+        await fetch(`${base}/v2/payments/captures/${capture0.id}/refund`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          body: JSON.stringify({}),
+        });
+      }
+      return errorResponse('Sorry, only Australian PayPal accounts are accepted.', 400);
+    }
+
     const email = payer?.email_address?.toLowerCase() || '';
     if (!email) return errorResponse('Could not retrieve email from PayPal', 400);
 
