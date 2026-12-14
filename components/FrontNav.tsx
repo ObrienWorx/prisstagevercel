@@ -127,14 +127,20 @@ export default function FrontNav() {
         .hn-link-highlight:hover { opacity: 1 !important; }
       `}</style>
       <header className="site-header">
+        <div className="xmas-header-deco" aria-hidden="true">
+          <img src="/header.png"       className="xmas-deco-banner" alt="" />
+          <img src="/left-header.png"  className="xmas-deco-side xmas-deco-side--left"  alt="" />
+          <img src="/right-header.png" className="xmas-deco-side xmas-deco-side--right" alt="" />
+        </div>
         <div className="header-main">
           <div className="container">
             <div className="header-main-inner d-flex align-items-center flex-wrap flex-lg-nowrap gap-1 gap-xl-4 pt-3">
-              <Link href="/" className="header-logo flex-shrink-0">
+              <Link href="/" className="header-logo flex-shrink-0 position-relative">
                 <picture>
                   <source media="(max-width: 991px)" srcSet="/logo.png" />
                   <img src="/logo.png" alt="Pristine Gaze" />
                 </picture>
+                <img src="/cap.png" className="logo-xmas-cap" alt="" aria-hidden="true" />
               </Link>
 
               <form className="header-search d-flex flex-grow-1 order-3 order-lg-0 w-100" onSubmit={handleSearch}>

@@ -1,0 +1,789 @@
+daily-digest-05-dec-2025-cvw	ClearView Wealth Limited	ASX:CVW
+daily-digest-05-dec-2025-edv	Endeavour Group Limited	ASX:EDV
+daily-digest-05-dec-2025-csl	CSL Limited	ASX:CSL
+daily-digest-05-nov-frx	Flexiroam Limited	ASX:FRX
+daily-digest-05-nov-3da	Amaero Limited	ASX:3DA
+daily-digest-05-nov-pim	Pinnacle Minerals Limited	ASX:PIM
+daily-digest-05-nov-egh	Eureka Group Holdings Limited	ASX:EGH
+daily-digest-04-nov-tlx	Telix Pharmaceuticals Limited	ASX:TLX
+daily-digest-04-nov-whc	Whitehaven Coal Limited	ASX:WHC
+daily-digest-04-nov-vgl	Vista Group International Limited	ASX:VGL
+daily-digest-3-nov-ipg	IPD Group Limited	ASX:IPG
+daily-digest-3-nov-ime	ImExHS Limited	ASX:IME
+daily-digest-3-nov-idx	Integral Diagnostics Limited	ASX:IDX
+daily-digest-3-nov-dur	Duratec Limited	ASX:DUR
+daily-digest-31-oct-ttt	Titomic Limited	ASX:TTT
+daily-digest-31-oct-bc8	Black Cat Syndicate Limited	ASX:BC8
+daily-digest-31-oct-pni	Pinnacle Investment Management Group Limited	ASX:PNI
+daily-digest-31-oct-8ih	8I Holdings Limited	ASX:8IH
+daily-digest-30-oct-mmi	Metro Mining Limited	ASX:MMI
+daily-digest-30-oct-brg	Breville Group Limited	ASX:BRG
+daily-digest-30-oct-wds	Woodside Energy Group Limited	ASX:WDS
+daily-digest-30-oct-wbt	Weebit Nano Limited	ASX:WBT
+daily-digest-29-oct-kgn	Kogan.com Limited	ASX:KGN
+daily-digest-29-oct-sdf	Steadfast Group Limited	ASX:SDF
+daily-digest-29-oct-anz	ANZ Group Holdings Limited	ASX:ANZ
+daily-digest-29-oct-rwl	Rubicon Water Limited	ASX:RWL
+daily-digest-28-oct-hmx	Hammer Metals Limited	ASX:HMX
+daily-digest-28-oct-nem	Newmont Corporation	ASX:NEM
+daily-digest-28-oct-piq	Proteomics International Laboratories Limited	ASX:PIQ
+daily-digest-28-oct-zip	Zip Co Limited	ASX:ZIP
+daily-digest-27-oct-tlg	Talga Group Limited	ASX:TLG
+daily-digest-27-oct-car	CAR Group Limited	ASX:CAR
+daily-digest-27-oct-cuv	Clinuvel Pharmaceuticals Limited	ASX:CUV
+daily-digest-27-oct-abb	Aussie Broadband Limited	ASX:ABB
+daily-digest-24-oct-gss	Genetic Signatures Limited	ASX:GSS
+daily-digest-24-oct-myx	Mayne Pharma Group Limited	ASX:MYX
+daily-digest-24-oct-m7t	Mach7 Technologies Limited	ASX:M7T
+daily-digest-24-oct-tlx	Telix Pharmaceuticals Limited	ASX:TLX
+daily-digest-23-oct-zip	Zip Co Limited	ASX:ZIP
+daily-digest-23-oct-twe	Treasury Wine Estates Limited	ASX:TWE
+daily-digest-23-oct-ksl	Kina Securities Limited	ASX:KSL
+daily-digest-23-oct-wds	Woodside Energy Group Limited	ASX:WDS
+daily-digest-14-oct-pps	Praemium Limited	ASX:PPS
+daily-digest-14-oct-vgl	Vista Group International	ASX:VGL
+daily-digest-14-oct-ime	ImExHS Limited	ASX:IME
+daily-digest-14-oct-som	Somnomed Limited	ASX:SOM
+daily-digest-10-oct-cuv	Clinuvel Pharmaceuticals Limited	ASX:CUV
+daily-digest-10-oct-bio	Biome Australia Limited	ASX:BIO
+daily-digest-10-oct-ais	Aeris Resources Limited	ASX:AIS
+daily-digest-10-oct-dro	Drone Shield Limited	ASX:DRO
+daily-digest-09-oct-cwy	Cleanaway Waste Management Limited	ASX:CWY
+daily-digest-09-oct-rnd	Rand Mining Limited	ASX:RND
+daily-digest-09-oct-stp	Step One Clothing Limited	ASX:STP
+daily-digest-09-oct-iel	IDP Education Limited	ASX:IEL
+daily-digest-06-oct-dbi	Dalrymple Bay Infrastructure Limited	ASX:DBI
+daily-digest-06-oct-mgx	Mount Gibson Iron Limited	ASX:MGX
+daily-digest-06-oct-ape	Eagers Automotive Limited	ASX:APE
+daily-digest-06-oct-cu6	Clarity Pharmaceuticals Limited	ASX:CU6
+daily-digest-01-oct-eld	Elders Limited	ASX:ELD
+daily-digest-01-oct-arf	Arena REIT	ASX:ARF
+daily-digest-01-oct-ori	Orica Limited	ASX:ORI
+daily-digest-01-oct-ata	Atturra Limited	ASX:ATA
+daily-digest-30-sep-anz	ANZ Group Holdings Limited	ASX:ANZ
+daily-digest-30-sep-mgx	Mount Gibson Iron Limited	ASX:MGX
+daily-digest-30-sep-dbi	Dalrymple Bay Infrastructure Limited	ASX:DBI
+daily-digest-4-aug-cat	Catapult Group International Limited	ASX:CAT
+daily-digest-4-aug-fgx	Future Generation Australia Limited	ASX:FGX
+daily-digest-4-aug-reh	Reece Limited	ASX:REH
+daily-digest-4-aug-alk	Alkane Resources Limited	ASX:ALK
+daily-digest-1-aug-cyl	Catalyst Metal Limited	ASX:CYL
+daily-digest-1-aug-chn	Chalice Mining Limited	ASX:CHN
+daily-digest-1-aug-rsg	Resolute Mining Limited	ASX:RSG
+daily-digest-1-aug-rtr	Rumble Resources Limited	ASX:RTR
+daily-digest-31-july-tlg	Talga Group Limited	ASX:TLG
+daily-digest-31-july-bhp	BHP Group Limited	ASX:BHP
+daily-digest-31-july-ksl	Kina Securities Limited	ASX:KSL
+daily-digest-31-july-els	Elsight Limited	ASX:ELS
+daily-digest-30-july-fri	Finbar Group Limited	ASX:FRI
+daily-digest-30-july-nhf	Nib Holdings Limited	ASX:NHF
+daily-digest-30-july-bc8	Black Cat Syndicate Limited	ASX:BC8
+daily-digest-30-july-eiq	Echoiq Limited	ASX:EIQ
+daily-digest-29-july-mad	Mader Group Limited	ASX:MAD
+daily-digest-29-july-ksc	K&S Corporation Limited	ASX:KSC
+daily-digest-29-july-cuv	Clinuvel Pharmaceuticals Limited	ASX:CUV
+daily-digest-29-july-nwh	NRW Holdings Limited	ASX:NWH
+daily-digest-28-july-siq	Smartgroup Corporation Limited	ASX:SIQ
+daily-digest-28-july-pnv	Polynovo Limited	ASX:PNV
+daily-digest-28-july-web	Web Travel Group Limited	ASX:WEB
+daily-digest-28-july-ebo	Ebos Group Limited	ASX:EBO
+daily-digest-25-july-ddr	Dicker Data Limited	ASX:DDR
+daily-digest-25-july-alx	Atlas Arteria	ASX:ALX
+daily-digest-25-july-abb	Aussie Broadband Limited	ASX:ABB
+daily-digest-25-july-cwy	Cleanaway Waste Management	ASX:CWY
+daily-digest-24-july-avh	Avita Medical Inc.	ASX:AVH
+daily-digest-24-july-aim	Ai-Media Technologies Limited	ASX:AIM
+daily-digest-24-july-ais	Aeris Resources Limited	ASX:AIS
+daily-digest-24-july-waf	West African Resources Limited	ASX:WAF
+daily-digest-23-july-pgc	Paragon Care Limited	ASX:PGC
+daily-digest-23-july-wbt	Weebit Nano Limited	ASX:WBT
+daily-digest-23-july-fex	Fenix Resources Limited	ASX:FEX
+daily-digest-23-july-pfp	Propel Funeral Partners Limited	ASX:PFP
+daily-digest-22-july-hng	Hancock & Gore Limited	ASX:HNG
+daily-digest-22-july-kov	Korvest Limited	ASX:KOV
+daily-digest-22-july-tyr	Tyro Payments Limited	ASX:TYR
+daily-digest-22-july-boq	Bank Of Queensland Limited	ASX:BOQ
+daily-digest-21-july-map	Microba Lifesciences Limited	ASX:MAP
+daily-digest-21-july-ipg	IPD Group Limited	ASX:IPG
+daily-digest-21-july-ifm	Infomedia Limited	ASX:IFM
+daily-digest-21-july-rff	Rural Funds Group	ASX:RFF
+daily-digest-18-july-mms	McMillan Shakespeare Limited	ASX:MMS
+daily-digest-18-july-cuv	Clinuvel Pharmaceuticals Limited	ASX:CUV
+daily-digest-18-july-rms	Ramelius Resources Limited	ASX:RMS
+daily-digest-18-july-hlo	Helloworld Travel Limited	ASX:HLO
+daily-digest-16-july-ipg	IPD Group Limited	ASX:IPG
+daily-digest-16-july-ata	Atturra Limited	ASX:ATA
+daily-digest-16-july-twd	Tamawood Limited	ASX:TWD
+daily-digest-16-july-avh	Avita Medical Inc.	ASX:AVH
+daily-digest-15-july-wc1	West Cobar Metals Limited	ASX:WC1
+daily-digest-15-july-stk	Strickland Metals Limited	ASX:STK
+daily-digest-15-july-bhp	BHP Group Ltd	ASX:BHP
+daily-digest-15-july-ifl	Insignia Financial Ltd	ASX:IFL
+daily-digest-11-july-2-mth	Mithril Silver and Gold Limited	ASX:MTH
+daily-digest-11-july-2-nab	National Australia Bank Limited	ASX:NAB
+daily-digest-11-july-2-ssg	Shaver Shop Group Limited	ASX:SSG
+daily-digest-11-july-2-blu	Blue Energy Limited.	ASX:BLU
+daily-digest-11-july-brn	Brainchip Holdings Limited	ASX:BRN
+daily-digest-11-july-evo	Embark Early Education Limited	ASX:EVO
+daily-digest-11-july-scg	Scentre Group	ASX:SCG
+daily-digest-11-july-wam	WAM Capital Limited	ASX:WAM
+daily-digest-10-july-tlc	The Lottery Corporation Limited	ASX:TLC
+daily-digest-10-july-dbi	Dalrymple Bay Infrastructure Limited	ASX:DBI
+daily-digest-10-july-kcn	Kingsgate Consolidated Limited	ASX:KCN
+daily-digest-10-july-rio	Rio Tinto Limited	ASX:RIO
+daily-digest-9-july-fex	Fenix Resources Limited	ASX:FEX
+daily-digest-9-july-avh	Avita Medical Inc.	ASX:AVH
+daily-digest-9-july-idx	Integral Diagnostics Limited	ASX:IDX
+daily-digest-9-july-hlo	Helloworld Travel Limited	ASX:HLO
+daily-digest-8-july-ifm	Infomedia Limited	ASX:IFM
+daily-digest-8-july-cu6	Clarity Pharmaceuticals Limited	ASX:CU6
+daily-digest-8-july-dtl	Data#3 Limited	ASX:DTL
+daily-digest-8-july-lyl	Lycopodium Limited	ASX:LYL
+daily-digest-7-july-web	Web Travel Group Limited	ASX:WEB
+daily-digest-7-july-ang	Austin Engineering Limited	ASX:ANG
+daily-digest-7-july-boq	Bank of Queensland Limited	ASX:BOQ
+daily-digest-7-july-rhc	Ramsay Health Care Limited	ASX:RHC
+daily-digest-4-july-bio	Biome Australia Limited	ASX:BIO
+daily-digest-4-july-ais	Aeris Resources Limited	ASX:AIS
+daily-digest-4-july-xyz	Block, Inc.	ASX:XYZ
+daily-digest-4-july-sdf	Steadfast Group Limited	ASX:SDF
+daily-digest-3-july-pyc	PYC Therapeutics Limited	ASX:PYC
+daily-digest-3-july-aac	Australian Agricultural Company Limited	ASX:AAC
+daily-digest-3-july-iag	Insurance Australia Group Limited	ASX:IAG
+daily-digest-3-july-aqz	Alliance Aviation Services Limited	ASX:AQZ
+daily-digest-2-july-maq	Macquarie Technology Group Limited	ASX:MAQ
+daily-digest-2-july-jin	Jumbo Interactive Limited	ASX:JIN
+daily-digest-2-july-fri	Finbar Group Limited	ASX:FRI
+daily-digest-2-july-asg	Autosports Group Limited	ASX:ASG
+daily-digest-1-july-ndo	Nido Education Limited	ASX:NDO
+daily-digest-1-july-bbl	Brisbane Broncos Limited	ASX:BBL
+daily-digest-1-july-dbi	Dalrymple Bay Infrastructure Limited	ASX:DBI
+daily-digest-1-july-dvp	Develop Global Limited	ASX:DVP
+daily-digest-30-june-scg	Scentre Group	ASX:SCG
+daily-digest-30-june-obm	Ora Banda Mining Ltd	ASX:OBM
+daily-digest-30-june-sbm	St Barbara Limited	ASX:SBM
+daily-digest-30-june-vea	Viva Energy Group Limited	ASX:VEA
+daily-digest-27-june-xrf	XRF Scientific Limited	ASX:XRF
+daily-digest-27-june-eld	Elders Limited	ASX:ELD
+daily-digest-27-june-mad	Mader Group Limited	ASX:MAD
+daily-digest-27-june-hum	Humm Group Limited	ASX:HUM
+daily-digest-26-june-clv	Clover Corporation Limited	ASX:CLV
+daily-digest-26-june-gmd	Genesis Minerals Limited	ASX:GMD
+daily-digest-26-june-rff	Rural Funds Group	ASX:RFF
+daily-digest-26-june-rhy	Rhythm Biosciences Limited	ASX:RHY
+daily-digest-25-june-tea	Tasmea Limited	ASX:TEA
+daily-digest-25-june-csl	CSL Limited	ASX:CSL
+daily-digest-25-june-sto	Santos Limited	ASX:STO
+daily-digest-25-june-qor	Qoria Limited	ASX:QOR
+daily-digest-24-june-syr	Syrah Resources Limited	ASX:SYR
+daily-digest-24-june-nwh	NRW Holdings Limited	ASX:NWH
+daily-digest-24-june-car	Car Group Limited	ASX:CAR
+daily-digest-24-june-bbt	Betr Entertainment Limited	ASX:BBT
+daily-digest-23-june-rul	RPMGlobal Holdings Limited	ASX:RUL
+daily-digest-23-june-tlx	Telix Pharmaceuticals Limited	ASX:TLX
+daily-digest-23-june-bgl	Bellevue Gold Limited	ASX:BGL
+daily-digest-23-june-gne	Genesis Energy Limited	ASX:GNE
+daily-digest-20-june-wbc	Westpac Banking Corporation	ASX:WBC
+daily-digest-20-june-wam	WAM Capital Limited	ASX:WAM
+daily-digest-20-june-tyr	Tyro Payments Limited	ASX:TYR
+daily-digest-20-june-rff	Rural Funds Group	ASX:RFF
+daily-digest-19-june-stp	Step One Clothing Limited	ASX:STP
+daily-digest-19-june-nem	Newmont Corporation	ASX:NEM
+daily-digest-19-june-piq	Proteomics International Laboratories Limited	ASX:PIQ
+daily-digest-19-june-pls	Pilbara Minerals Limited	ASX:PLS
+daily-digest-18-june-agl	AGL Energy Limited	ASX:AGL
+daily-digest-18-june-azj	Aurizon Holdings Limited	ASX:AZJ
+daily-digest-18-june-rio	Rio Tinto Limited	ASX:RIO
+daily-digest-18-june-s32	South32 Limited	ASX:S32
+daily-digest-17-june-bis	Bisalloy Steel Group Limited	ASX:BIS
+daily-digest-17-june-dro	Droneshield Limited	ASX:DRO
+daily-digest-17-june-igo	IGO Limited	ASX:IGO
+daily-digest-17-june-lyc	Lynas Rare Earths Limited	ASX:LYC
+daily-digest-16-june-jhx	James Hardie Industries Plc	ASX:JHX
+daily-digest-16-june-clv	Clover Corporation Limited	ASX:CLV
+daily-digest-16-june-tne	Technology One Limited	ASX:TNE
+daily-digest-16-june-osm	Osmond Resources Limited	ASX:OSM
+daily-digest-13-june-aqz	Alliance Aviation Services Limited	ASX:AQZ
+daily-digest-13-june-kov	Korvest Limited	ASX:KOV
+daily-digest-13-june-tlc	The Lottery Corporation Limited	ASX:TLC
+daily-digest-13-june-hum	Humm Group Limited	ASX:HUM
+daily-digest-11-june-2-wtc	Wisetech Global Limited	ASX:WTC
+daily-digest-11-june-2-ddr	Dicker Data Limited	ASX:DDR
+daily-digest-11-june-2-ksl	Kina Securities Limited	ASX:KSL
+daily-digest-11-june-2-gem	G8 Education Limited	ASX:GEM
+daily-digest-11-june-ebo	EBOS Group Limited	ASX:EBO
+daily-digest-11-june-siq	SmartGroup Corporation Limited	ASX:SIQ
+daily-digest-11-june-web	Web Travel Group Limited	ASX:WEB
+daily-digest-11-june-rhc	Ramsay Health Care Limited	ASX:RHC
+daily-digest-10-june-clv	Clover Corporation Limited	ASX:CLV
+daily-digest-10-june-cos	Cosol Limited	ASX:COS
+daily-digest-10-june-srv	Servcorp Limited	ASX:SRV
+daily-digest-10-june-sto	Santos Limited	ASX:STO
+daily-digest-6-june-vcx	Vicinity Centres	ASX:VCX
+daily-digest-6-june-pnv	Polynovo Limited	ASX:PNV
+daily-digest-6-june-xro	Xero Limited	ASX:XRO
+daily-digest-6-june-bky	Berkeley Energia Limited	ASX:BKY
+daily-digest-5-june-nxl	Nuix Ltd.	ASX:NXL
+daily-digest-5-june-sdf	Steadfast Group Ltd.	ASX:SDF
+daily-digest-5-june-kar	Karoon Energy Ltd.	ASX:KAR
+daily-digest-5-june-anz	ANZ Group Holdings Ltd.	ASX:ANZ
+daily-digest-4-june-bio	Biome Australia Limited	ASX:BIO
+daily-digest-4-june-dbi	Dalrymple Bay Infrastructure Limited	ASX:DBI
+daily-digest-4-june-qor	Qoria Limited	ASX:QOR
+daily-digest-4-june-ccv	Cash Converters International Limited	ASX:CCV
+daily-digest-3-june-2-rio	Rio Tinto Limited	ASX:RIO
+daily-digest-3-june-2-fmg	Fortescue Limited	ASX:FMG
+daily-digest-3-june-2-sul	Super Retail Group Limited	ASX:SUL
+daily-digest-3-june-2-vau	Vault Minerals Limited	ASX:VAU
+daily-digest-2-june-acl	Australian Clinical Labs Limited	ASX:ACL
+daily-digest-2-june-osm	Osmond Resources Limited	ASX:OSM
+daily-digest-2-june-hli	Helia Group Limited	ASX:HLI
+daily-digest-2-june-nan	Nanosonics Limited	ASX:NAN
+daily-digest-30-may-wmg	Western Mines Group Ltd	ASX:WMG
+daily-digest-30-may-wtc	WiseTech Global Limited	ASX:WTC
+daily-digest-30-may-fpr	FleetPartners Group Limited	ASX:FPR
+daily-digest-30-may-pdn	Paladin Energy Limited	ASX:PDN
+daily-digest-29-may-mys	MyState Limited	ASX:MYS
+daily-digest-29-may-sgllv	Ricegrowers Limited	ASX:SGLLV
+daily-digest-29-may-cen	Contact Energy Limited	ASX:CEN
+daily-digest-29-may-nxg	NexGen Energy Ltd	ASX:NXG
+daily-digest-27-may-2-shl	Sonic Healthcare Limited	ASX:SHL
+daily-digest-27-may-2-mqg	Macquarie Group	ASX:MQG
+daily-digest-27-may-2-bxb	Brambles Limited	ASX:BXB
+daily-digest-27-may-2-nxl	Nuix Limited	ASX:NXL
+daily-digest-27-may-rea	REA Group Limited	ASX:REA
+daily-digest-27-may-org	Origin Energy Limited	ASX:ORG
+daily-digest-27-may-jhx	James Hardie Industries Plc	ASX:JHX
+daily-digest-27-may-twe	Treasury Wine Estates Limited	ASX:TWE
+daily-digest-26-may-pfg	Prime Financial Group Limited	ASX:PFG
+daily-digest-26-may-gpt	GPT Group	ASX:GPT
+daily-digest-26-may-sha	SHAPE Australia Corporation Limited	ASX:SHA
+daily-digest-26-may-cvw	ClearView Wealth Limited	ASX:CVW
+daily-digest-23-may-brg	Breville Group Limited	ASX:BRG
+daily-digest-23-may-lov	Lovisa Holdings Limited	ASX:LOV
+daily-digest-23-may-coh	Cochlear Limited	ASX:COH
+daily-digest-23-may-igo	IGO Limited	ASX:IGO
+daily-digest-22-may-dtl	Data#3 Limited	ASX:DTL
+daily-digest-22-may-alx	Atlas Arteria	ASX:ALX
+daily-digest-22-may-sdf	Steadfast Group Limited	ASX:SDF
+daily-digest-22-may-ngi	Navigator Global Investments Limited	ASX:NGI
+daily-digest-21-may-rmd	Resmed Inc	ASX:RMD
+daily-digest-21-may-nhc	New Hope Corporation Limited	ASX:NHC
+daily-digest-21-may-nic	Nickel Industries Limited	ASX:NIC
+daily-digest-21-may-wow	Woolworths Group	ASX:WOW
+daily-digest-20-may-kpg	Kelly Partners Group Holdings Limited	ASX:KPG
+daily-digest-20-may-cpu	Computershare Limited	ASX:CPU
+daily-digest-20-may-jdo	Judo Capital Holdings Limited	ASX:JDO
+daily-digest-20-may-ift	Infratil Limited	ASX:IFT
+daily-digest-19-may-azj	Aurizon Holdings Limited	ASX:AZJ
+daily-digest-19-may-ann	Ansell Limited	ASX:ANN
+daily-digest-19-may-tyr	Tyro Payments Limited	ASX:TYR
+daily-digest-19-may-pbh	Pointsbet Holding Limited	ASX:PBH
+daily-digest-16-may-ttt	Titomic Limited	ASX:TTT
+daily-digest-16-may-chn	Chalice Mining Limited	ASX:CHN
+daily-digest-16-may-sgm	Sims Limited	ASX:SGM
+daily-digest-16-may-bkw	Brickworks Limited	ASX:BKW
+daily-digest-15-may-lrv	Larvotto Resources Limited	ASX:LRV
+daily-digest-15-may-pxa	Pexa Group Limited	ASX:PXA
+daily-digest-15-may-fph	Fisher & Paykel Healthcare Corporation Limited	ASX:FPH
+daily-digest-15-may-dhg	Domain Holdings Australia Limited	ASX:DHG
+daily-digest-14-may-ksl	Kina Securities Ltd.	ASX:KSL
+daily-digest-14-may-ffm	Firefly Metal Ltd.	ASX:FFM
+daily-digest-14-may-cuv	Clinuvel Pharmaceuticals Ltd.	ASX:CUV
+daily-digest-14-may-cwy	Cleanaway Waste Management Ltd.	ASX:CWY
+daily-digest-13-may-ori	Orica Limited	ASX:ORI
+daily-digest-13-may-twd	Tamawood Limited	ASX:TWD
+daily-digest-13-may-nab	National Australia Bank Limited	ASX:NAB
+daily-digest-13-may-blx	Beacon Lighting Group Limited	ASX:BLX
+daily-digest-12-may-pmv	Premier Investments Limited	ASX:PMV
+daily-digest-12-may-qal	Qualitas Limited	ASX:QAL
+daily-digest-12-may-vys	Vysarn Limited	ASX:VYS
+daily-digest-12-may-mts	Metcash Limited	ASX:MTS
+daily-digest-9-may-nab	National Australia Bank Limited	ASX:NAB
+daily-digest-9-may-ift	Infratil Limited	ASX:IFT
+daily-digest-9-may-col	Coles Group Limited	ASX:COL
+daily-digest-9-may-sun	Suncorp Group Limited	ASX:SUN
+daily-digest-8-may-tne	Technology One Limited	ASX:TNE
+daily-digest-8-may-arb	ARB Corporation Limited	ASX:ARB
+daily-digest-8-may-gnp	Genusplus Group Limited	ASX:GNP
+daily-digest-8-may-uni	Universal Store Holdings Limited	ASX:UNI
+daily-digest-7-may-jbh	JB Hi-Fi Limited	ASX:JBH
+daily-digest-7-may-e25	Element 25 Limited	ASX:E25
+daily-digest-7-may-cda	Codan Limited	ASX:CDA
+daily-digest-7-may-zim	Zimplats Holdings Limited	ASX:ZIM
+daily-digest-6-may-bbl	Brisbane Broncos Limited	ASX:BBL
+daily-digest-6-may-fnd	Findi Limited	ASX:FND
+daily-digest-6-may-occ	Orthocell Limited	ASX:OCC
+daily-digest-6-may-a2m	A2 Milk Company Limited	ASX:A2M
+daily-digest-5-may-ing	Inghams Group Limited	ASX:ING
+daily-digest-5-may-wow	Woolworths Group Limited	ASX:WOW
+daily-digest-5-may-bsl	Bluescope Steel Limited	ASX:BSL
+daily-digest-5-may-qbe	QBE Insurance Group Limited	ASX:QBE
+daily-digest-2-may-dtl	Data#3 Limited	ASX:DTL
+daily-digest-2-may-asg	Autosports Group Limited	ASX:ASG
+daily-digest-2-may-mms	McMillan Shakespeare Limited	ASX:MMS
+daily-digest-2-may-hyt	Hyterra Limited	ASX:HYT
+daily-digest-1-may-cu6	Clarity Pharmaceuticals Limited	ASX:CU6
+daily-digest-1-may-sks	SKS Technologies Group Limited	ASX:SKS
+daily-digest-1-may-slx	Silex Systems Limited	ASX:SLX
+daily-digest-1-may-alx	Atlas Arteria	ASX:ALX
+daily-digest-30-april-mad	Mader Group Limited	ASX:MAD
+daily-digest-30-april-rff	Rural Funds Group	ASX:RFF
+daily-digest-30-april-jdo	Judo Capital Holdings Limited	ASX:JDO
+daily-digest-30-april-cpu	Computershare Limited	ASX:CPU
+daily-digest-29-april-whc	Whitehaven Coal Limited	ASX:WHC
+daily-digest-29-april-bb1	Blinklab Limited	ASX:BB1
+daily-digest-29-april-pfp	Propel Funeral Partners Limited	ASX:PFP
+daily-digest-29-april-twe	Treasury Wine Estates Limited	ASX:TWE
+daily-digest-28-april-pbh	Pointsbet Holdings Limited	ASX:PBH
+daily-digest-28-april-boq	Bank of Queensland Limited	ASX:BOQ
+daily-digest-28-april-eqt	EQT Holdings Limited	ASX:EQT
+daily-digest-28-april-sfc	Schaffer Corporation Limited	ASX:SFC
+daily-digest-24-april-ing	Inghams Group Limited	ASX:ING
+daily-digest-24-april-wow	Woolworths Group Limited	ASX:WOW
+daily-digest-24-april-bsl	Bluescope Steel Limited	ASX:BSL
+daily-digest-24-april-qbe	QBE Insurance Group Limited	ASX:QBE
+daily-digest-23-april-chn	Chalice Mining Limited	ASX:CHN
+daily-digest-23-april-maq	Macquarie Technology Group Limited	ASX:MAQ
+daily-digest-23-april-lrv	Larvotto Resources Limited	ASX:LRV
+daily-digest-23-april-pxa	Pexa Group Limited	ASX:PXA
+daily-digest-17-april-coh	Cochlear Limited	ASX:COH
+daily-digest-17-april-ndo	Nido Education Limited	ASX:NDO
+daily-digest-17-april-mms	McMillan Shakespeare Limited	ASX:MMS
+daily-digest-17-april-pmv	Premier Investments Limited	ASX:PMV
+daily-digest-16-april-fnd	Findi Limited	ASX:FND
+daily-digest-16-april-msb	Mesoblast Limited	ASX:MSB
+daily-digest-16-april-hyt	Hyterra Limited	ASX:HYT
+daily-digest-16-april-zim	Zimplats Holdings Limited	ASX:ZIM
+daily-digest-15-april-col	Coles Group Limited	ASX:COL
+daily-digest-15-april-blx	Beacon Lighting Group Limited	ASX:BLX
+daily-digest-15-april-lov	Lovisa Holdings Limited	ASX:LOV
+daily-digest-15-april-wow	Woolworths Group Limited	ASX:WOW
+daily-digest-10-april-ssm	Service Stream Limited	ASX:SSM
+daily-digest-10-april-qan	Qantas Airways Limited	ASX:QAN
+daily-digest-10-april-lnw	Light & Wonder Inc.	ASX:LNW
+daily-digest-10-april-e25	Element 25 Limited	ASX:E25
+daily-digest-11-april-rms	Ramelius Resources Limited	ASX:RMS
+daily-digest-11-april-dmp	Domino’s Pizza Enterprises Limited	ASX:DMP
+daily-digest-11-april-kpg	Kelly Partners Group Holdings Limited	ASX:KPG
+daily-digest-11-april-sha	Shape Australia Corporation Limited	ASX:SHA
+daily-digest-9-april-azj	Aurizon Holdings Limited	ASX:AZJ
+daily-digest-9-april-fph	Fisher & Paykel Healthcare Corporation Limited	ASX:FPH
+daily-digest-9-april-fpr	Fleet Partners Group Limited	ASX:FPR
+daily-digest-9-april-mts	Metcash Limited	ASX:MTS
+daily-digest-8-april-bbl	Brisbane Broncos Limited	ASX:BBL
+daily-digest-8-april-cgs	Cogstate Limited	ASX:CGS
+daily-digest-8-april-cog	Cog Financial Services Limited	ASX:COG
+daily-digest-8-april-hyt	Hyterra Limited	ASX:HYT
+daily-digest-4-april-2-neu	Neuren Pharmaceuticals Limited	ASX:NEU
+daily-digest-4-april-2-wes	Wesfarmers Limited	ASX:WES
+daily-digest-4-april-2-brg	Breville Group Limited	ASX:BRG
+daily-digest-4-april-2-slx	Silex Systems Limited	ASX:SLX
+daily-digest-4-april-cbo	Cobram Estate Olives Limited	ASX:CBO
+daily-digest-4-april-sks	SKS Technologies Group Limited	ASX:SKS
+daily-digest-4-april-jdo	Judo Capital Holdings Limited	ASX:JDO
+daily-digest-4-april-cpu	Computershare Limited	ASX:CPU
+daily-digest-3-april-slx	Silex Systems Limited	ASX:SLX
+daily-digest-3-april-tbr	Tribune Resources Limited	ASX:TBR
+daily-digest-3-april-nst	Northern Star Resources Limited	ASX:NST
+daily-digest-3-april-sol	Washington H Soul Pattinson & Company Limited	ASX:SOL
+daily-digest-2-april-mgh	Maas Group Holdings Limited	ASX:MGH
+daily-digest-2-april-alx	Atlas Arteria	ASX:ALX
+daily-digest-2-april-mts	Metcash Limited	ASX:MTS
+daily-digest-2-april-bsl	Bluescope Steel Limited	ASX:BSL
+daily-digest-1-april-kls	Kelsian Group Limited	ASX:KLS
+daily-digest-1-april-dro	Droneshield Limited	ASX:DRO
+daily-digest-1-april-uni	Universal Store Holdings Limited	ASX:UNI
+daily-digest-1-april-tyr	Tyro Payments Limited	ASX:TYR
+daily-digest-28-march-bb1	Blinklab Limited	ASX:BB1
+daily-digest-28-march-twe	Treasury Wine Estates Limited	ASX:TWE
+daily-digest-28-march-bri	Big River Industries Limited	ASX:BRI
+daily-digest-28-march-pfp	Propel Funeral Partners Limited	ASX:PFP
+daily-digest-27-march-pac	Pacific Current Group Limited	ASX:PAC
+daily-digest-27-march-cbo	Cobram Estate Olives Limited	ASX:CBO
+daily-digest-27-march-sha	Shape Australia Corporation Limited	ASX:SHA
+daily-digest-27-march-evt	EVT Limited	ASX:EVT
+daily-digest-26-march-ing	Inghams Group Limited	ASX:ING
+daily-digest-26-march-vls	Vita Life Sciences Limited	ASX:VLS
+daily-digest-26-march-ffm	Firefly Metals Limited	ASX:FFM
+daily-digest-26-march-mts	Metcash Limited	ASX:MTS
+daily-digest-25-march-kcn	Kingsgate Consolidated Limited	ASX:KCN
+daily-digest-25-march-nuf	Nufarm Limited	ASX:NUF
+daily-digest-25-march-chn	Chalice Mining Limited	ASX:CHN
+daily-digest-25-march-lrv	Larvotto Resources Limited	ASX:LRV
+daily-digest-24-march-bkw	Brickworks Limited	ASX:BKW
+daily-digest-24-march-sgm	Sims Limited	ASX:SGM
+daily-digest-24-march-aov	Amotiv Limited	ASX:AOV
+daily-digest-24-march-csl	CSL Limited	ASX:CSL
+daily-digest-21-march-occ	Orthocell Limited	ASX:OCC
+daily-digest-21-march-a2m	A2 Milk Company Limited	ASX:A2M
+daily-digest-21-march-rpl	Regal Partners Limited	ASX:RPL
+daily-digest-21-march-ann	Ansell Limited	ASX:ANN
+daily-digest-20-march-tyr	Tyro Payments Limited	ASX:TYR
+daily-digest-20-march-pbh	Pointsbet Holding Limited	ASX:PBH
+daily-digest-20-march-gnp	Genusplus Group Limited	ASX:GNP
+daily-digest-20-march-bri	Big River Industries Limited	ASX:BRI
+daily-digest-19-march-wgx	Westgold Resources Limited	ASX:WGX
+daily-digest-19-march-pme	Pro-Medicus Limited	ASX:PME
+daily-digest-19-march-zim	Zimplats Holdings Limited	ASX:ZIM
+daily-digest-19-march-lnw	Light & Wonder Inc.	ASX:LNW
+daily-digest-18-march-qal	Qualitas Limited	ASX:QAL
+daily-digest-18-march-vys	Vysarn Limited	ASX:VYS
+daily-digest-18-march-obm	Ora Banda Mining Limited	ASX:OBM
+daily-digest-18-march-svm	Sovereign Metals Limited	ASX:SVM
+daily-digest-17-march-wow	Woolworths Group Limited	ASX:WOW
+daily-digest-17-march-lov	Lovisa Holdings Limited	ASX:LOV
+daily-digest-17-march-bsl	Bluescope Steel Limited	ASX:BSL
+daily-digest-17-march-brg	Breville Group Limited	ASX:BRG
+daily-digest-13-march-aov	Amotiv Limited	ASX:AOV
+daily-digest-13-march-igo	IGO Limited	ASX:IGO
+daily-digest-13-march-sst	Steamships Trading Company Limited	ASX:SST
+daily-digest-13-march-apa	APA Group	ASX:APA
+daily-digest-12-march-ape	Eagers Automotive Limited	ASX:APE
+daily-digest-12-march-nhf	Nib Holdings Limited	ASX:NHF
+daily-digest-12-march-kpg	Kelly Partners Group Holdings Limited	ASX:KPG
+daily-digest-12-march-ift	Infratil Limited	ASX:IFT
+daily-digest-11-march-nab	National Australia Bank Limited	ASX:NAB
+daily-digest-11-march-sun	Suncorp Group Limited	ASX:SUN
+daily-digest-11-march-col	Coles Group Limited	ASX:COL
+daily-digest-11-march-blx	Beacon Lighting Group Limited	ASX:BLX
+daily-digest-10-march-jdo	Judo Capital Holdings Limited	ASX:JDO
+daily-digest-10-march-cpu	Computershare Limited	ASX:CPU
+daily-digest-10-march-mgh	Maas Group Holdings Limited	ASX:MGH
+daily-digest-10-march-mts	Metcash Limited	ASX:MTS
+daily-digest-7-march-bri	Big River Industries Limited	ASX:BRI
+daily-digest-7-march-slx	Silex Systems Limited	ASX:SLX
+daily-digest-7-march-evt	EVT Limited	ASX:EVT
+daily-digest-7-march-alx	Atlas Arteria	ASX:ALX
+daily-digest-6-march-twe	Treasury Wine Estates Limited	ASX:TWE
+daily-digest-6-march-cbo	Cobram Estate Olives Limited	ASX:CBO
+daily-digest-6-march-sks	SKS Technologies Group Limited	ASX:SKS
+daily-digest-6-march-cuv	Clinuvel Pharmaceuticals Limited	ASX:CUV
+daily-digest-5-march-cgs	Cogstate Limited	ASX:CGS
+daily-digest-5-march-tbr	Tribune Resources Limited	ASX:TBR
+daily-digest-5-march-nst	Northern Star Resources Limited	ASX:NST
+daily-digest-5-march-sol	Washington H Soul Pattinson & Company Limited	ASX:SOL
+daily-digest-4-march-cu6	Clarity Pharmaceuticals Limited	ASX:CU6
+daily-digest-4-march-xyz	Block Inc	ASX:XYZ
+daily-digest-4-march-pme	Pro Medicus Limited	ASX:PME
+daily-digest-4-march-kcn	Kingsgate Consolidated Limited	ASX:KCN
+daily-digest-3-march-hyt	Hyterra Limited	ASX:HYT
+daily-digest-3-march-fnd	Findi Limited	ASX:FND
+daily-digest-3-march-msb	Mesoblast Limited	ASX:MSB
+daily-digest-3-march-jbh	JB Hi-Fi Limited	ASX:JBH
+daily-digest-28-feb-wow	Woolworths Group Limited	ASX:WOW
+daily-digest-28-feb-bsl	Bluescope Steel Limited	ASX:BSL
+daily-digest-28-feb-tne	Technology One Limited	ASX:TNE
+daily-digest-28-feb-qbe	QBE Insurance Group Limited	ASX:QBE
+daily-digest-27-feb-pbh	Pointsbet Holdings Limited	ASX:PBH
+daily-digest-27-feb-boq	Bank of Queensland Limited	ASX:BOQ
+daily-digest-27-feb-aub	AUB Group Limited	ASX:AUB
+daily-digest-27-feb-eqt	EQT Holdings Limited	ASX:EQT
+daily-digest-26-feb-e25	Element 25 Limited	ASX:E25
+daily-digest-26-feb-lyl	Lycopodium Limited	ASX:LYL
+daily-digest-26-feb-cat	Catapult Group International Limited	ASX:CAT
+daily-digest-26-feb-rea	REA Group Limited	ASX:REA
+daily-digest-25-feb-cmb	Cambium Bio Limited	ASX:CMB
+daily-digest-25-feb-wes	Wesfarmers Limited	ASX:WES
+daily-digest-25-feb-neu	Neuren Pharmaceuticals Limited	ASX:NEU
+daily-digest-25-feb-snl	Supply Network Limited	ASX:SNL
+daily-digest-24-feb-sst	Steamships Trading Company Limited	ASX:SST
+daily-digest-24-feb-ing	Inghams Group Limited	ASX:ING
+daily-digest-24-feb-cbo	Cobram Estate Olives Limited	ASX:CBO
+daily-digest-24-feb-dhg	Domain Holdings Australia Limited	ASX:DHG
+daily-digest-21-feb-csl	CSL Limited	ASX:CSL
+daily-digest-21-feb-dmp	Domino’s Pizza Enterprises Limited	ASX:DMP
+daily-digest-21-feb-bkw	Brickworks Limited	ASX:BKW
+daily-digest-21-feb-sgm	Sims Limited	ASX:SGM
+daily-digest-20-feb-vls	Vita Life Sciences Limited	ASX:VLS
+daily-digest-20-feb-blx	Beacon Lighting Group Limited	ASX:BLX
+daily-digest-20-feb-mts	Metcash Limited	ASX:MTS
+daily-digest-20-feb-apa	APA Group	ASX:APA
+daily-digest-18-feb-ssm	Service Stream Limited	ASX:SSM
+daily-digest-18-feb-ocl	Objective Corporation Limited	ASX:OCL
+daily-digest-18-feb-wor	Worley Limited	ASX:WOR
+daily-digest-18-feb-all	Aristocrat Leisure Limited	ASX:ALL
+daily-digest-17-feb-chn	Chalice Mining Limited	ASX:CHN
+daily-digest-17-feb-maq	Macquarie Technology Group Limited	ASX:MAQ
+daily-digest-17-feb-lrv	Larvotto Resources Limited	ASX:LRV
+daily-digest-17-feb-pxa	Pexa Group Limited	ASX:PXA
+daily-digest-14-feb-sha	Shape Australia Corporation Limited	ASX:SHA
+daily-digest-14-feb-uni	Universal Store Holdings Limited	ASX:UNI
+daily-digest-14-feb-gyg	Guzman Y Gomez Limited	ASX:GYG
+daily-digest-14-feb-tlc	The Lottery Corporation Limited	ASX:TLC
+daily-digest-13-feb-kls	Kelsian Group Limited	ASX:KLS
+daily-digest-13-feb-ing	Inghams Group Limited	ASX:ING
+daily-digest-13-feb-rhc	Ramsay Healthcare Limited	ASX:RHC
+daily-digest-13-feb-dro	Droneshield Limited	ASX:DRO
+daily-digest-12-feb-cda	Codan Limited	ASX:CDA
+daily-digest-12-feb-bc8	Black Cat Syndicate Limited	ASX:BC8
+daily-digest-12-feb-hlo	Helloworld Travel Limited	ASX:HLO
+daily-digest-12-feb-e25	Element 25 Limited	ASX:E25
+daily-digest-11-feb-sfr	Sandfire Resources Limited	ASX:SFR
+daily-digest-11-feb-lnw	Light & Wonder Inc.	ASX:LNW
+daily-digest-11-feb-qan	Qantas Airways Limited	ASX:QAN
+daily-digest-11-feb-wow	Woolworths Group Limited	ASX:WOW
+daily-digest-10-feb-gnp	Genusplus Group Limited	ASX:GNP
+daily-digest-10-feb-occ	Orthocell Limited	ASX:OCC
+daily-digest-10-feb-gnc	Graincorp Limited	ASX:GNC
+daily-digest-10-feb-rdy	Readytech Holdings Limited	ASX:RDY
+daily-digest-7-feb-obm	Ora Banda Mining Limited	ASX:OBM
+daily-digest-7-feb-tne	Technology One Limited	ASX:TNE
+daily-digest-7-feb-tua	Tuas Limited	ASX:TUA
+daily-digest-7-feb-arb	ARB Corporation Limited	ASX:ARB
+daily-digest-5-feb-blx	Beacon Lighting Group Limited	ASX:BLX
+daily-digest-5-feb-pme	Pro-Medicus Limited	ASX:PME
+daily-digest-5-feb-zim	Zimplats Holdings Limited	ASX:ZIM
+daily-digest-5-feb-lov	Lovisa Holdings Limited	ASX:LOV
+daily-digest-4-feb-wow	Woolworths Group Limited	ASX:WOW
+daily-digest-4-feb-pni	Pinnacle Investment Management Group Limited	ASX:PNI
+daily-digest-4-feb-sol	Washington H Soul Pattinson & Company Limited	ASX:SOL
+daily-digest-4-feb-qbe	QBE Insurance Group Limited	ASX:QBE
+daily-digest-31-jan-2-bsl	Bluescope Steel Limited	ASX:BSL
+daily-digest-31-jan-2-brg	Breville Group Limited	ASX:BRG
+daily-digest-31-jan-2-lov	Lovisa Holdings Limited	ASX:LOV
+daily-digest-31-jan-2-nab	National Australia Bank Limited	ASX:NAB
+daily-digest-31-jan-apx	Appen Limited	ASX:APX
+daily-digest-31-jan-vgl	Vista Group International Limited	ASX:VGL
+daily-digest-31-jan-ezz	EZZ Life Science Holdings Limited	ASX:EZZ
+daily-digest-31-jan-mts	Metcash Limited	ASX:MTS
+daily-digest-30-jan-ift	Infratil Limited	ASX:IFT
+daily-digest-30-jan-xyz	Block Inc	ASX:XYZ
+daily-digest-30-jan-kcn	Kingsgate Consolidated Limited	ASX:KCN
+daily-digest-30-jan-wgx	Westgold Resources Limited	ASX:WGX
+daily-digest-29-jan-jdo	Judo Capital Holdings Limited	ASX:JDO
+daily-digest-29-jan-sun	Suncorp Group Limited	ASX:SUN
+daily-digest-29-jan-cba	Commonwealth Bank of Australia	ASX:CBA
+daily-digest-29-jan-kpg	Kelly Partners Group Holdings Limited	ASX:KPG
+daily-digest-28-jan-sfc	Schaffer Corporation Limited	ASX:SFC
+daily-digest-28-jan-aub	AUB Group Limited	ASX:AUB
+daily-digest-28-jan-ckf	Collins Foods Limited	ASX:CKF
+daily-digest-28-jan-ppt	Perpetual Limited	ASX:PPT
+daily-digest-27-jan-ben	Bendigo and Adelaide Bank Limited	ASX:BEN
+daily-digest-27-jan-blx	Beacon Lighting Group Limited	ASX:BLX
+daily-digest-27-jan-xro	Xero Limited	ASX:XRO
+daily-digest-27-jan-cpu	Computershare Limited	ASX:CPU
+daily-digest-24-jan-fid	Fiducian Group Limited	ASX:FID
+daily-digest-24-jan-aov	Amotiv Limited	ASX:AOV
+daily-digest-24-jan-caa	Capral Limited	ASX:CAA
+daily-digest-24-jan-fph	Fisher & Paykel Healthcare Corporation Limited	ASX:FPH
+daily-digest-23-jan-azj	Aurizon Holdings Limited	ASX:AZJ
+daily-digest-23-jan-svm	Sovereign Metals Limited	ASX:SVM
+daily-digest-23-jan-apa	APA Group	ASX:APA
+daily-digest-23-jan-igo	IGO Limited	ASX:IGO
+daily-digest-22-jan-fbu	Fletcher Building Limited	ASX:FBU
+daily-digest-22-jan-coh	Cochlear Limited	ASX:COH
+daily-digest-22-jan-ocl	Objective Corporation Limited	ASX:OCL
+daily-digest-22-jan-msv	Mitchell Services Limited	ASX:MSV
+daily-digest-21-jan-jbh	JB Hi-Fi Limited	ASX:JBH
+daily-digest-21-jan-nab	National Australia Bank Limited	ASX:NAB
+daily-digest-21-jan-bsl	Bluescope Steel Limited	ASX:BSL
+daily-digest-21-jan-col	Coles Group Limited	ASX:COL
+daily-digest-20-jan-fnd	Findi Limited	ASX:FND
+daily-digest-20-jan-mgh	Maas Group Holdings Limited	ASX:MGH
+daily-digest-20-jan-alx	Atlas Arteria	ASX:ALX
+daily-digest-20-jan-mts	Metcash Limited	ASX:MTS
+daily-digest-17-jan-nck	Nick Scali Limited	ASX:NCK
+daily-digest-17-jan-tea	Tasmea Limited	ASX:TEA
+daily-digest-17-jan-nxt	NextDC Limited	ASX:NXT
+daily-digest-17-jan-fpr	Fleet Partners Group Limited	ASX:FPR
+daily-digest-16-jan-sst	Steamships Trading Company Limited	ASX:SST
+daily-digest-16-jan-ire	Iress Limited	ASX:IRE
+daily-digest-16-jan-tua	Tuas Limited	ASX:TUA
+daily-digest-16-jan-evo	Embark Early Education Limited	ASX:EVO
+daily-digest-14-jan-360	Life360 Inc.	ASX:360
+daily-digest-14-jan-slx	Silex Systems Limited	ASX:SLX
+daily-digest-14-jan-bga	Bega Cheese Limited	ASX:BGA
+daily-digest-14-jan-qal	Qualitas Limited	ASX:QAL
+daily-digest-13-jan-mad	Mader Group Limited	ASX:MAD
+daily-digest-13-jan-pps	Praemium Limited	ASX:PPS
+daily-digest-13-jan-ang	Austin Engineering Limited	ASX:ANG
+daily-digest-13-jan-caf	Centrepoint Alliance Limited	ASX:CAF
+daily-digest-10-jan-mnd	Monadelphous Group Limited	ASX:MND
+daily-digest-10-jan-pac	Pacific Current Group Limited	ASX:PAC
+daily-digest-10-jan-wat	Waterco Limited	ASX:WAT
+daily-digest-10-jan-bkw	Brickworks Limited	ASX:BKW
+daily-digest-9-jan-iel	IDP Education Limited	ASX:IEL
+daily-digest-9-jan-sha	Shape Australia Corporation Limited	ASX:SHA
+daily-digest-9-jan-twe	Treasury Wine Estates Limited	ASX:TWE
+daily-digest-9-jan-evt	EVT Limited	ASX:EVT
+daily-digest-8-jan-iag	Insurance Australia Group Limited	ASX:IAG
+daily-digest-8-jan-cbo	Cobram Estate Olives Limited	ASX:CBO
+daily-digest-8-jan-nxt	NextDC Limited	ASX:NXT
+daily-digest-8-jan-ben	Bendigo and Adelaide Bank Limited	ASX:BEN
+daily-digest-7-jan-sol	Washington H Soul Pattinson & Company Limited	ASX:SOL
+daily-digest-7-jan-bsl	Bluescope Steel Limited	ASX:BSL
+daily-digest-7-jan-gnc	Graincorp Limited	ASX:GNC
+daily-digest-7-jan-wor	Worley Limited	ASX:WOR
+daily-digest-6-jan-dhg	Domain Holdings Australia Limited	ASX:DHG
+daily-digest-6-jan-ing	Inghams Group Limited	ASX:ING
+daily-digest-6-jan-sks	SKS Technologies Group Limited	ASX:SKS
+daily-digest-6-jan-dro	Droneshield Limited	ASX:DRO
+daily-digest-3-jan-sun	Suncorp Group Limited	ASX:SUN
+daily-digest-3-jan-vls	Vita Life Sciences Limited	ASX:VLS
+daily-digest-3-jan-kpg	Kelly Partners Group Holdings Limited	ASX:KPG
+daily-digest-3-jan-ocl	Objective Corporation Limited	ASX:OCL
+daily-digest-31-dec-hlo	Helloworld Travel Limited	ASX:HLO
+daily-digest-31-dec-sgllv	Ricegrowers Limited	ASX:SGLLV
+daily-digest-31-dec-ccp	Credit Corp Group Limited	ASX:CCP
+daily-digest-31-dec-ppt	Perpetual Limited	ASX:PPT
+daily-digest-30-dec-jyc	Joyce Corporation Limited	ASX:JYC
+daily-digest-30-dec-sdr	Siteminder Limited	ASX:SDR
+daily-digest-30-dec-tua	Tuas Limited	ASX:TUA
+daily-digest-30-dec-rdy	Readytech Holdings Limited	ASX:RDY
+daily-digest-27-dec-bga	Bega Cheese Limited	ASX:BGA
+daily-digest-27-dec-pfp	Propel Funeral Partners Limited	ASX:PFP
+daily-digest-27-dec-slx	Silex Systems Limited	ASX:SLX
+daily-digest-27-dec-car	Car Group Limited	ASX:CAR
+daily-digest-28-nov-2-csl	CSL Limited	ASX:CSL
+daily-digest-28-nov-2-coh	Cochlear Limited	ASX:COH
+daily-digest-28-nov-2-sul	Super Retail Group Limited	ASX:SUL
+daily-digest-28-nov-2-rea	REA Group Limited	ASX:REA
+daily-digest-23-dec-anz	ANZ Group Holdings Limited	ASX:ANZ
+daily-digest-23-dec-mfg	Magellan Financial Group Limited	ASX:MFG
+daily-digest-23-dec-nhc	New Hope Corporation Limited	ASX:NHC
+daily-digest-23-dec-ald	Ampol Limited	ASX:ALD
+daily-digest-20-dec-qal	Qualitas Limited	ASX:QAL
+daily-digest-20-dec-sgm	Sims Limited	ASX:SGM
+daily-digest-20-dec-bxb	Brambles Limited	ASX:BXB
+daily-digest-20-dec-vys	Vysarn Limited	ASX:VYS
+daily-digest-18-dec-lic	Lifestyle Communities Limited	ASX:LIC
+daily-digest-18-dec-gnc	Graincorp Limited	ASX:GNC
+daily-digest-18-dec-ben	Bendigo and Adelaide Bank Limited	ASX:BEN
+daily-digest-18-dec-arb	ARB Corporation Limited	ASX:ARB
+daily-digest-18-dec-2-nck	Nick Scali Limited	ASX:NCK
+daily-digest-18-dec-2-tea	Tasmea Limited	ASX:TEA
+daily-digest-18-dec-2-nxt	NextDC Limited	ASX:NXT
+daily-digest-18-dec-2-fpr	Fleet Partners Group Limited	ASX:FPR
+daily-digest-17-dec-kpg	Kelly Partners Group Holdings Limited	ASX:KPG
+daily-digest-17-dec-ori	Orica Limited	ASX:ORI
+daily-digest-17-dec-mgh	Maas Group Holdings Limited	ASX:MGH
+daily-digest-17-dec-alx	Atlas Arteria	ASX:ALX
+daily-digest-16-dec-tne	Technology One Limited	ASX:TNE
+daily-digest-16-dec-pmv	Premier Investments Limited	ASX:PMV
+daily-digest-16-dec-sol	Washington H Soul Pattinson & Company Limited	ASX:SOL
+daily-digest-16-dec-lov	Lovisa Holdings Limited	ASX:LOV
+daily-digest-13-dec-2-dro	Droneshield Limited	ASX:DRO
+daily-digest-13-dec-2-msb	Mesoblast Limited	ASX:MSB
+daily-digest-13-dec-2-aqz	Alliance Aviation Services Limited	ASX:AQZ
+daily-digest-13-dec-2-sfc	Schaffer Corporation Limited	ASX:SFC
+daily-digest-12-dec-pni	Pinnacle Investment Management Group Limited	ASX:PNI
+daily-digest-12-dec-zim	Zimplats Holdings Limited	ASX:ZIM
+daily-digest-12-dec-wor	Worley Limited	ASX:WOR
+daily-digest-12-dec-ppt	Perpetual Limited	ASX:PPT
+daily-digest-11-dec-nab	National Australia Bank Limited	ASX:NAB
+daily-digest-11-dec-wow	Woolworths Group Limited	ASX:WOW
+daily-digest-11-dec-qbe	QBE Insurance Group Limited	ASX:QBE
+daily-digest-11-dec-bc8	Black Cat Syndicate Limited	ASX:BC8
+daily-digest-10-dec-ssm	Service Stream Limited	ASX:SSM
+daily-digest-10-dec-bsl	Bluescope Steel Limited	ASX:BSL
+daily-digest-10-dec-ocl	Objective Corporation Limited	ASX:OCL
+daily-digest-10-dec-col	Coles Group Limited	ASX:COL
+daily-digest-9-dec-nhc	New Hope Corporation Limited	ASX:NHC
+daily-digest-9-dec-ald	Ampol Limited	ASX:ALD
+daily-digest-9-dec-anz	ANZ Group Holdings Limited	ASX:ANZ
+daily-digest-9-dec-mfg	Magellan Financial Group Limited	ASX:MFG
+daily-digest-6-dec-cat	Catapult Group International Limited	ASX:CAT
+daily-digest-6-dec-e25	Element 25 Limited	ASX:E25
+daily-digest-6-dec-caa	Capral Limited	ASX:CAA
+daily-digest-6-dec-blx	Beacon Lighting Group Limited	ASX:BLX
+daily-digest-5-dec-hlo	Helloworld Travel Limited	ASX:HLO
+daily-digest-5-dec-sgllv	Ricegrowers Limited	ASX:SGLLV
+daily-digest-5-dec-ccp	Credit Corp Group Limited	ASX:CCP
+daily-digest-5-dec-ppt	Perpetual Limited	ASX:PPT
+daily-digest-4-dec-xro	Xero Limited	ASX:XRO
+daily-digest-4-dec-gyg	Guzman Y Gomez Limited	ASX:GYG
+daily-digest-4-dec-pmv	Premier Investments Limited	ASX:PMV
+daily-digest-4-dec-cpu	Computershare Limited	ASX:CPU
+daily-digest-3-dec-uni	Universal Store Holdings Limited	ASX:UNI
+daily-digest-3-dec-tlc	The Lottery Corporation Limited	ASX:TLC
+daily-digest-3-dec-rdy	Readytech Holdings Limited	ASX:RDY
+daily-digest-3-dec-fph	Fisher & Paykel Healthcare Corporation Limited	ASX:FPH
+daily-digest-2-dec-nst	Northern Star Resources Limited	ASX:NST
+daily-digest-2-dec-cba	Commonwealth Bank of Australia	ASX:CBA
+daily-digest-2-dec-ckf	Collins Foods Limited	ASX:CKF
+daily-digest-2-dec-all	Aristocrat Leisure Limited	ASX:ALL
+daily-digest-29-nov-brg	Breville Group Limited	ASX:BRG
+daily-digest-29-nov-arb	ARB Corporation Limited	ASX:ARB
+daily-digest-29-nov-sgh	SGH Limited	ASX:SGH
+daily-digest-29-nov-car	Car Group Limited	ASX:CAR
+daily-digest-28-nov-csl	CSL Limited	ASX:CSL
+daily-digest-28-nov-coh	Cochlear Limited	ASX:COH
+daily-digest-28-nov-sul	Super Retail Group Limited	ASX:SUL
+daily-digest-28-nov-rea	REA Group Limited	ASX:REA
+daily-digest-27-nov-nwl	Netwealth Group Limited	ASX:NWL
+daily-digest-27-nov-qal	Qualitas Limited	ASX:QAL
+daily-digest-27-nov-rms	Ramelius Resources Limited	ASX:RMS
+daily-digest-27-nov-vys	Vysarn Limited	ASX:VYS
+daily-digest-26-nov-arb	ARB Corporation Limited	ASX:ARB
+daily-digest-26-nov-apa	APA Group	ASX:APA
+daily-digest-26-nov-yal	Yancoal Australia Limited	ASX:YAL
+daily-digest-25-nov-bkw	Brickworks Limited	ASX:BKW
+daily-digest-25-nov-bsl	Bluescope Steel Limited	ASX:BSL
+daily-digest-25-nov-sgm	Sims Limited	ASX:SGM
+daily-digest-25-nov-aov	Amotiv Limited	ASX:AOV
+daily-digest-26-nov-maq	Macquarie Technology Group Limited	ASX:MAQ
+daily-digest-22-nov-anz	ANZ Group Holdings Limited	ASX:ANZ
+daily-digest-22-nov-mfg	Magellan Financial Group Limited	ASX:MFG
+daily-digest-22-nov-nhc	New Hope Corporation Limited	ASX:NHC
+daily-digest-22-nov-ald	Ampol Limited	ASX:ALD
+daily-digest-21-nov-web	WEB Travel Group Limited	ASX:WEB
+daily-digest-21-nov-mts	Metcash Limited	ASX:MTS
+daily-digest-21-nov-svm	Sovereign Metals Limited	ASX:SVM
+daily-digest-21-nov-bc8	Black Cat Syndicate Limited	ASX:BC8
+daily-digest-19-nov-aub	AUB Group Limited	ASX:AUB
+daily-digest-19-nov-flt	Flight Centre Travel Group Limited	ASX:FLT
+daily-digest-19-nov-cda	Codan Limited	ASX:CDA
+daily-digest-19-nov-snl	Supply Network Limited	ASX:SNL
+daily-digest-18-nov-rhc	Ramsay Healthcare Limited	ASX:RHC
+daily-digest-18-nov-fpr	Fleet Partners Group Limited	ASX:FPR
+daily-digest-18-nov-ben	Bendigo and Adelaide Bank Limited	ASX:BEN
+daily-digest-18-nov-neu	Neuren Pharmaceuticals Limited	ASX:NEU
+daily-digest-15-nov-ann	Ansell Limited	ASX:ANN
+daily-digest-15-nov-pme	Pro-Medicus Limited	ASX:PME
+daily-digest-15-nov-cba	Commonwealth Bank of Australia	ASX:CBA
+daily-digest-15-nov-blx	Beacon Lighting Group Limited	ASX:BLX
+daily-digest-14-nov-msb	Mesoblast Limited	ASX:MSB
+daily-digest-14-nov-aqz	Alliance Aviation Services Limited	ASX:AQZ
+daily-digest-14-nov-dro	Droneshield Limited	ASX:DRO
+daily-digest-14-nov-sfc	Schaffer Corporation Limited	ASX:SFC
+daily-digest-13-nov-azj	Aurizon Holdings Limited	ASX:AZJ
+daily-digest-13-nov-hli	Helia Group Limited	ASX:HLI
+daily-digest-13-nov-alx	Atlas Arteria	ASX:ALX
+daily-digest-13-nov-ppt	Perpetual Limited	ASX:PPT
+daily-digest-12-nov-2-fid	Fiducian Group Limited	ASX:FID
+daily-digest-12-nov-2-ddr	Dicker Data Limited	ASX:DDR
+daily-digest-12-nov-2-ckf	Collins Foods Limited	ASX:CKF
+daily-digest-12-nov-2-fph	Fisher & Paykel Healthcare Corporation Limited	ASX:FPH
+daily-digest-12-nov-pxa	Pexa Group Limited	ASX:PXA
+daily-digest-12-nov-wor	Worley Limited	ASX:WOR
+daily-digest-12-nov-aub	AUB Group Limited	ASX:AUB
+daily-digest-12-nov-eqt	EQT Holdings Limited	ASX:EQT
+daily-digest-8-nov-boq	Bank of Queensland Limited	ASX:BOQ
+daily-digest-8-nov-srv	Servcorp Limited	ASX:SRV
+daily-digest-8-nov-caa	Capral Limited	ASX:CAA
+daily-digest-8-nov-wgx	Westgold Resources Limited	ASX:WGX
+daily-digest-7-nov-web	WEB Travel Group Limited	ASX:WEB
+daily-digest-7-nov-mts	Metcash Limited	ASX:MTS
+daily-digest-7-nov-svm	Metcash Limited	ASX:SVM
+daily-digest-7-nov-bc8	Black Cat Syndicate Limited	ASX:BC8
+daily-digest-6-nov-brg	Breville Group Limited	ASX:BRG
+daily-digest-6-nov-arb	ARB Corporation Limited	ASX:ARB
+daily-digest-6-nov-svw	Seven Group Holdings Limited	ASX:SVW
+daily-digest-6-nov-car	Car Group Limited	ASX:CAR
+daily-newsletter-31-oct-anz	ANZ Group Holdings Limited	ASX:ANZ
+daily-newsletter-31-oct-mfg	Magellan Financial Group Limited	ASX:MFG
+daily-newsletter-31-oct-nhc	New Hope Corporation Limited	ASX:NHC
+daily-newsletter-31-oct-ald	Ampol Limited	ASX:ALD
+daily-newsletter-30-oct-all	Aristocrat Leisure Limited	ASX:ALL
+daily-newsletter-30-oct-svw	Seven Group Holdings Limited	ASX:SVW
+daily-newsletter-30-oct-arb	ARB Corporation Limited	ASX:ARB
+daily-newsletter-30-oct-dmp	Domino’s Pizza Enterprises Limited	ASX:DMP
+daily-newsletter-29-oct-mqg	Macquarie Group Limited	ASX:MQG
+daily-newsletter-29-oct-arb	ARB Corporation Limited	ASX:ARB
+daily-newsletter-29-oct-car	Car Group Limited	ASX:CAR
+daily-newsletter-29-oct-brg	Breville Group Limited	ASX:BRG
+daily-newsletter-28-oct-yal	Yancoal Australia Limited	ASX:YAL
+daily-newsletter-28-oct-wtc	Wisetech Global Limited	ASX:WTC
+daily-newsletter-28-oct-csl	CSL Limited	ASX:CSL
+daily-newsletter-28-oct-coh	Cochlear Limited	ASX:COH

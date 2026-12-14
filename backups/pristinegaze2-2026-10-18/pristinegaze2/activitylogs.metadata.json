@@ -1,0 +1,1 @@
+{"indexes":[{"v":{"$numberInt":"2"},"key":{"_id":{"$numberInt":"1"}},"name":"_id_"},{"v":{"$numberInt":"2"},"key":{"subscriber":{"$numberInt":"1"}},"name":"subscriber_1"}],"uuid":"2fb6e42933654ea894c5e2908245ee00","collectionName":"activitylogs","type":"collection"}

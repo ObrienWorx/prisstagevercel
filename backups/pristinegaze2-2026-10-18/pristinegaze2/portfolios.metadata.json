@@ -1,0 +1,1 @@
+{"indexes":[{"v":{"$numberInt":"2"},"key":{"_id":{"$numberInt":"1"}},"name":"_id_"},{"v":{"$numberInt":"2"},"key":{"subscriberId":{"$numberInt":"1"}},"name":"subscriberId_1"}],"uuid":"b6c392603b314565a7a661a03056e8db","collectionName":"portfolios","type":"collection"}

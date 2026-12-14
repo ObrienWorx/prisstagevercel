@@ -2,6 +2,7 @@
 
 import FrontNav from './FrontNav';
 import FloatingCallButton from './FloatingCallButton';
+import Snowflakes from './Snowflakes';
 import Link from 'next/link';
 import Script from 'next/script';
 import { useEffect, useState } from 'react';
@@ -48,6 +49,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
 
   return (
     <div className="site-body">
+      <Snowflakes />
       <FrontNav />
       <main>{children}</main>
 

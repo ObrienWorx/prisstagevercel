@@ -1201,6 +1201,7 @@ button.le-chapter-pill { font-family: inherit; }
 ══════════════════════════════════════════════════════ */
 
 .site-body {
+  position: relative;
   background: #fff;
   color: #1e293b;
   /* Guard against stray horizontal overflow on mobile (e.g. row gutters wider than
@@ -6150,10 +6151,8 @@ button.le-chapter-pill { font-family: inherit; }
 
 /* Homepage hero */
 .homepage-hero {
-  background: radial-gradient(circle,
-      #004f8a 0,
-      #003a66 0%,
-      #001a33 47%);
+  background: url('/footer.png') center center / 100% 100% no-repeat,
+              radial-gradient(circle, #004f8a 0, #003a66 0%, #001a33 47%);
   color: #fff;
   padding: clamp(1rem, 6vw, 5rem) 0;
   overflow: hidden;
@@ -10311,4 +10310,76 @@ a.cu-info-value:hover {
   background: #0049AC;
   color: #fff;
   border-color: #0049AC;
+}
+
+
+/* Christmas header banner */
+.xmas-header-deco {
+  position: relative;
+  width: 100%;
+  pointer-events: none;
+  line-height: 0;
+  overflow: visible;
+}
+.xmas-deco-banner {
+  display: block;
+  width: 100%;
+  position: absolute;
+  height: auto;
+}
+.xmas-deco-side {
+  position: absolute;
+  top: -5rem;
+  width: 26%;
+}
+.xmas-deco-side--left  { left: -4rem; }
+.xmas-deco-side--right { right: -4rem; }
+
+/* Snowflakes */
+.snowflakes-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 999;
+}
+.snowflake {
+  position: absolute;
+  top: -2em;
+  color: #fff;
+  text-shadow: 0 0 4px rgba(180, 220, 255, 0.8);
+  animation: snowfall linear infinite;
+  user-select: none;
+}
+@keyframes snowfall {
+  0%   { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(100vh) rotate(360deg); }
+}
+
+/* Logo Christmas cap */
+.logo-xmas-cap {
+  position: absolute;
+  top: -18px;
+  left: -8px;
+  width: 68px!important;
+  pointer-events: none;
+  z-index: 3;
+}
+
+@media (max-width: 767px) {
+  .logo-xmas-cap {
+    width: 50px !important;
+    top: -18px;
+    left: -8px;
+  }
+  .xmas-deco-side {
+    width: 26%;
+    position: absolute;
+    top: -1rem;
+  }
+  .xmas-deco-side--left  { left: -1rem; }
+  .xmas-deco-side--right { right: -1rem; }
 }

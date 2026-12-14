@@ -1,0 +1,1 @@
+{"indexes":[{"v":{"$numberInt":"2"},"key":{"_id":{"$numberInt":"1"}},"name":"_id_"},{"v":{"$numberInt":"2"},"key":{"sortOrder":{"$numberInt":"1"}},"name":"sortOrder_1"},{"v":{"$numberInt":"2"},"key":{"slug":{"$numberInt":"1"}},"name":"slug_1","unique":true}],"uuid":"1b9f4e568b16438a89b524242c5d6955","collectionName":"products","type":"collection"}
