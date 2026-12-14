@@ -67,7 +67,7 @@ function GuestCheckoutContent() {
     if (existing) { setPaypalReady(true); renderPayPalButtons(); return; }
     const script = document.createElement('script');
     script.id = scriptId;
-    script.src = `https://www.paypal.com/sdk/js?client-id=${clientId}&currency=AUD&intent=capture`;
+    script.src = `https://www.paypal.com/sdk/js?client-id=${clientId}&currency=AUD&intent=capture&disable-funding=card,credit`;
     script.async = true;
     script.onload = () => { setPaypalReady(true); renderPayPalButtons(); };
     script.onerror = () => setErr('Failed to load PayPal. Please try again.');
