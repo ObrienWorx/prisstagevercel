@@ -68,6 +68,7 @@ export async function POST(req: NextRequest) {
           brand_name: 'PristineGaze',
           shipping_preference: 'NO_SHIPPING',
           user_action: 'PAY_NOW',
+          locale: 'en-AU',
         },
       }),
     });

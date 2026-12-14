@@ -26,7 +26,7 @@ export async function POST(req: NextRequest) {
   // Server-side charge verification
   try {
     const charge = await verifyCharge(chargeCode);
-    if (charge.ChargeStatus !== 'approved') return errorResponse('Payment not approved', 400);
+    if ((charge.ChargeStatus ?? '').toLowerCase() !== 'approved') return errorResponse('Payment not approved', 400);
     const chargedAmount = charge.Payment?.Amount;
     if (chargedAmount == null || Math.abs(chargedAmount - ct.expectedAmount) > 0.01) {
       return errorResponse('Payment amount mismatch', 400);
