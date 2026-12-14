@@ -22,7 +22,7 @@ function CheckoutContent() {
 
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
-  const [payMethod, setPayMethod] = useState<'paypal' | 'cod'>('paypal');
+  const [payMethod, setPayMethod] = useState<'paypal' | 'cod' | 'payadvantage'>('paypal');
   const [codLoading, setCodLoading] = useState(false);
   const [freeLoading, setFreeLoading] = useState(false);
   const [paypalReady, setPaypalReady] = useState(false);
@@ -32,6 +32,13 @@ function CheckoutContent() {
   const paypalRendered = useRef(false);
   const createErrRef = useRef('');
   const [token, setToken] = useState('');
+  const [paIframeUrl, setPaIframeUrl] = useState('');
+  const [paCheckoutToken, setPaCheckoutToken] = useState('');
+  const [paLoading, setPaLoading] = useState(false);
+  const paIframeRef = useRef<HTMLIFrameElement>(null);
+  const paInstanceRef = useRef<any>(null);
+
+  const paEnabled = process.env.NEXT_PUBLIC_PAYADVANTAGE_ENABLED === 'true';
 
   useEffect(() => { setToken(localStorage.getItem('subscriber_token') ?? ''); }, []);
 
@@ -111,6 +118,83 @@ function CheckoutContent() {
       onCancel: () => setMsg(''),
     }).render(paypalRef.current);
   }
+
+  const loadPaIframe = async () => {
+    if (!product) return;
+    setErr(''); setPaLoading(true); setPaIframeUrl('');
+    try {
+      const res = await fetch('/api/checkout/payadvantage/iframe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ planSlug, saleOffer }),
+      });
+      const d = await res.json();
+      if (!d.success) { setErr(d.error || 'Failed to load payment form'); return; }
+      setPaIframeUrl(d.data.iframeUrl);
+      setPaCheckoutToken(d.data.checkoutToken);
+    } catch { setErr('Network error. Please try again.'); }
+    finally { setPaLoading(false); }
+  };
+
+  useEffect(() => {
+    if (!paIframeUrl || !paIframeRef.current) return;
+
+    const paBase = process.env.NEXT_PUBLIC_PAYADVANTAGE_MODE === 'live'
+      ? 'https://api.payadvantage.com.au/v3'
+      : 'https://api.test.payadvantage.com.au/v3';
+
+    const initSdk = () => {
+      const PA = (window as any).PayAdvantagePaymentIFrame;
+      if (!PA || !paIframeRef.current) return;
+      if (paInstanceRef.current) { try { paInstanceRef.current.dispose(); } catch { /* ignore */ } }
+
+      const instance = new PA();
+      paInstanceRef.current = instance;
+      instance.initialise(paIframeRef.current, paIframeUrl, { showCard: true, showSummary: true })
+        .catch((e: Error) => setErr('Failed to initialise payment form: ' + e.message));
+
+      instance.addEventListener('complete', async (event: CustomEvent) => {
+        const detail = event.detail;
+        if (detail.status === 'success') {
+          setMsg('Processing payment...');
+          const chargeCode = detail.code ?? '';
+          const externalId = detail.externalID ?? detail.externalId ?? '';
+          const res = await fetch('/api/checkout/payadvantage/capture', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+            body: JSON.stringify({ chargeCode, externalId, checkoutToken: paCheckoutToken }),
+          });
+          const d = await res.json();
+          if (d.success) { router.push('/user/dashboard?success=1'); }
+          else { setErr(d.error || 'Payment failed. Please try again.'); setMsg(''); setPaIframeUrl(''); }
+        } else if (detail.status === 'failed') {
+          setErr('Payment was declined. Please try again or use a different card.');
+          setPaIframeUrl('');
+        }
+      });
+    };
+
+    // Load PA CSS once
+    const cssId = 'pa-iframe-css';
+    if (!document.getElementById(cssId)) {
+      const link = document.createElement('link');
+      link.id = cssId; link.rel = 'stylesheet';
+      link.href = `${paBase}/paymentiframe.css`;
+      document.head.appendChild(link);
+    }
+
+    const scriptId = 'pa-iframe-sdk';
+    if (document.getElementById(scriptId)) { initSdk(); return; }
+    const script = document.createElement('script');
+    script.id = scriptId;
+    script.src = `${paBase}/paymentiframe.js`;
+    script.onload = initSdk;
+    script.onerror = () => setErr('Failed to load payment SDK. Please try again.');
+    document.body.appendChild(script);
+
+    return () => { if (paInstanceRef.current) { try { paInstanceRef.current.dispose(); } catch { /* ignore */ } paInstanceRef.current = null; } };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [paIframeUrl]);
 
   const claimFree = async () => {
     setErr(''); setFreeLoading(true);
@@ -216,14 +300,18 @@ function CheckoutContent() {
             <div className="checkout-panel-title">{isFree ? 'Free Subscription' : 'Payment Method'}</div>
 
             {!isFree && (
-            <div className="d-flex gap-2 mb-4">
+            <div className="d-flex gap-2 mb-4 flex-wrap">
               {([
                 { id: 'paypal', icon: '💳', label: 'PayPal' },
+                ...(paEnabled ? [{ id: 'payadvantage', icon: '💳', label: 'Credit / Debit Card' }] : []),
                 ...(process.env.NEXT_PUBLIC_SHOW_COD === 'true' ? [{ id: 'cod', icon: '💵', label: 'Cash on Delivery' }] : []),
-              ] as { id: 'paypal' | 'cod'; icon: string; label: string }[]).map(m => (
+              ] as { id: 'paypal' | 'payadvantage' | 'cod'; icon: string; label: string }[]).map(m => (
                 <button
                   key={m.id}
-                  onClick={() => { setPayMethod(m.id); setErr(''); if (m.id === 'paypal') paypalRendered.current = false; }}
+                  onClick={() => {
+                    setPayMethod(m.id); setErr(''); setPaIframeUrl(''); setPaCheckoutToken('');
+                    if (m.id === 'paypal') paypalRendered.current = false;
+                  }}
                   className={`checkout-method-btn ${payMethod === m.id ? 'active' : ''}`}
                 >
                   <span style={{ fontSize: 18 }}>{m.icon}</span> {m.label}
@@ -253,6 +341,38 @@ function CheckoutContent() {
                 </p>
                 {!paypalReady && <div className="text-center py-4 text-muted small">⏳ Loading PayPal...</div>}
                 <div ref={paypalRef} style={{ minHeight: paypalReady ? 48 : 0 }} />
+              </div>
+            )}
+
+            {!isFree && payMethod === 'payadvantage' && (
+              <div>
+                <p className="small text-muted mb-3">
+                  Pay securely by credit or debit card. Your card details are processed by Pay Advantage — we never see your card number.
+                </p>
+                {!paIframeUrl && (
+                  <button onClick={loadPaIframe} disabled={paLoading} className="checkout-place-btn">
+                    {paLoading ? 'Loading payment form...' : `Pay A$${price} by Card`}
+                  </button>
+                )}
+                {paIframeUrl && (
+                  <div style={{ border: '1px solid #e2e8f0', borderRadius: 10, overflow: 'hidden' }}>
+                    <iframe
+                      ref={paIframeRef}
+                      src=""
+                      allow="payment"
+                      style={{ width: '100%', height: 420, border: 'none', display: 'block' }}
+                      title="Pay by Card"
+                    />
+                  </div>
+                )}
+                {paIframeUrl && (
+                  <button
+                    onClick={() => { setPaIframeUrl(''); setErr(''); }}
+                    className="btn btn-link btn-sm text-muted mt-2 p-0"
+                  >
+                    ← Use a different payment method
+                  </button>
+                )}
               </div>
             )}
 

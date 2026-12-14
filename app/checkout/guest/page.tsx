@@ -33,6 +33,17 @@ function GuestCheckoutContent() {
   const [freeLoading, setFreeLoading] = useState(false);
   const paypalRef = useRef<HTMLDivElement>(null);
   const paypalRendered = useRef(false);
+  const paEnabled = process.env.NEXT_PUBLIC_PAYADVANTAGE_ENABLED === 'true';
+  const [payMethod, setPayMethod] = useState<'paypal' | 'payadvantage'>('paypal');
+  const [paName, setPaName] = useState('');
+  const [paEmail, setPaEmail] = useState('');
+  const [paIframeUrl, setPaIframeUrl] = useState('');
+  const [paCheckoutToken, setPaCheckoutToken] = useState('');
+  const [paIsNewAccount, setPaIsNewAccount] = useState(false);
+  const [paSubInfo, setPaSubInfo] = useState<{ name: string; email: string } | null>(null);
+  const [paLoading, setPaLoading] = useState(false);
+  const paIframeRef = useRef<HTMLIFrameElement>(null);
+  const paInstanceRef = useRef<any>(null);
 
   useEffect(() => {
     if (!planSlug) { router.replace('/subscribe'); return; }
@@ -131,6 +142,94 @@ function GuestCheckoutContent() {
     finally { setFreeLoading(false); }
   };
 
+  const loadPaIframe = async () => {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(paEmail.trim())) { setErr('Please enter a valid email address.'); return; }
+    setErr(''); setPaLoading(true); setPaIframeUrl('');
+    try {
+      const res = await fetch('/api/checkout/guest/payadvantage/iframe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ planSlug, saleOffer, name: paName, email: paEmail }),
+      });
+      const d = await res.json();
+      if (!d.success) { setErr(d.error || 'Failed to load payment form'); return; }
+      setPaIframeUrl(d.data.iframeUrl);
+      setPaCheckoutToken(d.data.checkoutToken);
+      setPaIsNewAccount(d.data.isNewAccount);
+      setPaSubInfo({ name: d.data.subscriberName, email: d.data.subscriberEmail });
+    } catch { setErr('Network error. Please try again.'); }
+    finally { setPaLoading(false); }
+  };
+
+  useEffect(() => {
+    if (!paIframeUrl || !paIframeRef.current) return;
+
+    const paBase = process.env.NEXT_PUBLIC_PAYADVANTAGE_MODE === 'live'
+      ? 'https://api.payadvantage.com.au/v3'
+      : 'https://api.test.payadvantage.com.au/v3';
+
+    const initSdk = () => {
+      const PA = (window as any).PayAdvantagePaymentIFrame;
+      if (!PA || !paIframeRef.current) return;
+      if (paInstanceRef.current) { try { paInstanceRef.current.dispose(); } catch { /* ignore */ } }
+
+      const instance = new PA();
+      paInstanceRef.current = instance;
+      instance.initialise(paIframeRef.current, paIframeUrl, { showCard: true, showSummary: true })
+        .catch((e: Error) => setErr('Failed to initialise payment form: ' + e.message));
+
+      instance.addEventListener('complete', async (event: CustomEvent) => {
+        const detail = event.detail;
+        if (detail.status === 'success') {
+          setMsg('Processing payment...');
+          const chargeCode = detail.code ?? '';
+          const externalId = detail.externalID ?? detail.externalId ?? '';
+          const res = await fetch('/api/checkout/guest/payadvantage/capture', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chargeCode, externalId, checkoutToken: paCheckoutToken }),
+          });
+          const d = await res.json();
+          if (d.success) {
+            if (d.data.token) { localStorage.setItem('subscriber_token', d.data.token); setSavedToken(d.data.token); }
+            setSuccess({
+              name: paSubInfo?.name ?? d.data.subscriber.name,
+              email: paSubInfo?.email ?? d.data.subscriber.email,
+              isNewAccount: d.data.isNewAccount ?? paIsNewAccount,
+            });
+            setMsg('');
+          } else {
+            setErr(d.error || 'Payment failed. Please try again.');
+            setMsg(''); setPaIframeUrl('');
+          }
+        } else if (detail.status === 'failed') {
+          setErr('Payment was declined. Please try again or use a different card.');
+          setPaIframeUrl('');
+        }
+      });
+    };
+
+    const cssId = 'pa-iframe-css';
+    if (!document.getElementById(cssId)) {
+      const link = document.createElement('link');
+      link.id = cssId; link.rel = 'stylesheet';
+      link.href = `${paBase}/paymentiframe.css`;
+      document.head.appendChild(link);
+    }
+
+    const scriptId = 'pa-iframe-sdk';
+    if (document.getElementById(scriptId)) { initSdk(); return; }
+    const script = document.createElement('script');
+    script.id = scriptId;
+    script.src = `${paBase}/paymentiframe.js`;
+    script.onload = initSdk;
+    script.onerror = () => setErr('Failed to load payment SDK. Please try again.');
+    document.body.appendChild(script);
+
+    return () => { if (paInstanceRef.current) { try { paInstanceRef.current.dispose(); } catch { /* ignore */ } paInstanceRef.current = null; } };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [paIframeUrl]);
+
   if (loading) return (
     <SiteLayout>
       <div className="page-loading">Loading checkout...</div>
@@ -176,7 +275,7 @@ function GuestCheckoutContent() {
                     ✅ Account Created Automatically
                   </div>
                   <p style={{ fontSize: 13, color: '#3b82f6', margin: 0, lineHeight: 1.6 }}>
-                    We created an account using your PayPal email <strong>{success.email}</strong>.
+                    We created an account for <strong>{success.email}</strong>.
                     Use <strong>Forgot Password</strong> to set your password and access your dashboard.
                   </p>
                 </div>
@@ -213,7 +312,7 @@ function GuestCheckoutContent() {
             <div className="mb-4">
               <Link href={subscribePath} className="small text-muted text-decoration-none">← Back to plan</Link>
               <h2 className="fw-bold mt-2 mb-1" style={{ fontSize: 24, color: '#0f172a' }}>Quick Checkout</h2>
-              <p className="text-muted small mb-0">Pay with PayPal — no account needed. We&apos;ll set one up for you automatically.</p>
+              <p className="text-muted small mb-0">No account needed. We&apos;ll set one up for you automatically.</p>
             </div>
 
             <div className="row g-4">
@@ -252,7 +351,7 @@ function GuestCheckoutContent() {
                   </div>
 
                   <div style={{ background: '#f0fdf4', borderRadius: 8, padding: '10px 12px', fontSize: 12.5, color: '#15803d', marginTop: '1rem' }}>
-                    ✅ Your account is created automatically using your PayPal email — no registration required.
+                    ✅ Your account is created automatically — no registration required.
                   </div>
 
                   <div className="text-center small text-muted mt-3">🔒 Secure checkout · Cancel anytime · Instant access</div>
@@ -261,34 +360,98 @@ function GuestCheckoutContent() {
 
               <div className="col-lg-7">
                 <div className="checkout-panel">
-                  <div className="checkout-panel-title">{isFree ? 'Get Free Access' : 'Pay with PayPal'}</div>
-                  <p className="small text-muted mb-3">
-                    {isFree
-                      ? <>This subscription is <strong>free</strong>. Enter your email and we&apos;ll set up your account and activate access instantly.</>
-                      : <>Complete your payment of <strong>A${price}</strong> via PayPal. Your subscription activates instantly.</>}
-                  </p>
+                  <div className="checkout-panel-title">{isFree ? 'Get Free Access' : 'Payment Method'}</div>
+
+                  {!isFree && (
+                    <div className="d-flex gap-2 mb-4 flex-wrap">
+                      {([
+                        { id: 'paypal', icon: '💳', label: 'PayPal' },
+                        ...(paEnabled ? [{ id: 'payadvantage', icon: '💳', label: 'Credit / Debit Card' }] : []),
+                      ] as { id: 'paypal' | 'payadvantage'; icon: string; label: string }[]).map(m => (
+                        <button
+                          key={m.id}
+                          onClick={() => { setPayMethod(m.id); setErr(''); setPaIframeUrl(''); }}
+                          className={`checkout-method-btn ${payMethod === m.id ? 'active' : ''}`}
+                        >
+                          <span style={{ fontSize: 18 }}>{m.icon}</span> {m.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
 
                   {err && <div className="alert-inline alert-inline-danger mb-3">{err}</div>}
                   {msg && <div className="alert-inline alert-inline-success mb-3">{msg}</div>}
 
-                  {isFree ? (
-                    <div className="d-flex flex-column gap-3">
-                      <div>
-                        <label className="form-label small fw-semibold">Your Name</label>
-                        <input className="form-control" value={freeName} onChange={e => setFreeName(e.target.value)} placeholder="Optional" />
-                      </div>
-                      <div>
-                        <label className="form-label small fw-semibold">Email Address <span className="text-danger">*</span></label>
-                        <input type="email" className="form-control" value={freeEmail} onChange={e => setFreeEmail(e.target.value)} placeholder="you@example.com" />
-                      </div>
-                      <button onClick={claimFree} disabled={freeLoading} className="checkout-place-btn">
-                        {freeLoading ? 'Activating...' : 'Get Free Access'}
-                      </button>
-                    </div>
-                  ) : (
+                  {isFree && (
                     <>
-                  {!paypalReady && <div className="text-center py-4 text-muted small">⏳ Loading PayPal...</div>}
-                  <div ref={paypalRef} style={{ minHeight: paypalReady ? 48 : 0 }} />
+                      <p className="small text-muted mb-3">
+                        This subscription is <strong>free</strong>. Enter your email and we&apos;ll set up your account and activate access instantly.
+                      </p>
+                      <div className="d-flex flex-column gap-3">
+                        <div>
+                          <label className="form-label small fw-semibold">Your Name</label>
+                          <input className="form-control" value={freeName} onChange={e => setFreeName(e.target.value)} placeholder="Optional" />
+                        </div>
+                        <div>
+                          <label className="form-label small fw-semibold">Email Address <span className="text-danger">*</span></label>
+                          <input type="email" className="form-control" value={freeEmail} onChange={e => setFreeEmail(e.target.value)} placeholder="you@example.com" />
+                        </div>
+                        <button onClick={claimFree} disabled={freeLoading} className="checkout-place-btn">
+                          {freeLoading ? 'Activating...' : 'Get Free Access'}
+                        </button>
+                      </div>
+                    </>
+                  )}
+
+                  {!isFree && payMethod === 'paypal' && (
+                    <>
+                      <p className="small text-muted mb-3">
+                        Complete your payment of <strong>A${price}</strong> via PayPal. Your subscription activates instantly.
+                      </p>
+                      {!paypalReady && <div className="text-center py-4 text-muted small">⏳ Loading PayPal...</div>}
+                      <div ref={paypalRef} style={{ minHeight: paypalReady ? 48 : 0 }} />
+                    </>
+                  )}
+
+                  {!isFree && payMethod === 'payadvantage' && (
+                    <>
+                      <p className="small text-muted mb-3">
+                        Pay by credit or debit card. Enter your email so we can create your account, then proceed to the secure payment form.
+                      </p>
+                      {!paIframeUrl && (
+                        <div className="d-flex flex-column gap-3">
+                          <div>
+                            <label className="form-label small fw-semibold">Your Name</label>
+                            <input className="form-control" value={paName} onChange={e => setPaName(e.target.value)} placeholder="Optional" />
+                          </div>
+                          <div>
+                            <label className="form-label small fw-semibold">Email Address <span className="text-danger">*</span></label>
+                            <input type="email" className="form-control" value={paEmail} onChange={e => setPaEmail(e.target.value)} placeholder="you@example.com" />
+                          </div>
+                          <button onClick={loadPaIframe} disabled={paLoading} className="checkout-place-btn">
+                            {paLoading ? 'Loading payment form...' : `Continue — Pay A$${price} by Card`}
+                          </button>
+                        </div>
+                      )}
+                      {paIframeUrl && (
+                        <>
+                          <div style={{ border: '1px solid #e2e8f0', borderRadius: 10, overflow: 'hidden' }}>
+                            <iframe
+                              ref={paIframeRef}
+                              src=""
+                              allow="payment"
+                              style={{ width: '100%', height: 420, border: 'none', display: 'block' }}
+                              title="Pay by Card"
+                            />
+                          </div>
+                          <button
+                            onClick={() => { setPaIframeUrl(''); setErr(''); }}
+                            className="btn btn-link btn-sm text-muted mt-2 p-0"
+                          >
+                            ← Enter a different email
+                          </button>
+                        </>
+                      )}
                     </>
                   )}
 

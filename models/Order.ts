@@ -22,6 +22,7 @@ export interface IOrder extends Document {
   expiryDate: Date;
   items: IOrderItem[];
   notes: string;
+  paymentReference?: string;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -52,6 +53,7 @@ const OrderSchema = new Schema<IOrder>(
     expiryDate: { type: Date, required: true },
     items: { type: [OrderItemSchema], default: [] },
     notes: { type: String, default: '' },
+    paymentReference: { type: String, sparse: true, unique: true },
   },
   { timestamps: true }
 );

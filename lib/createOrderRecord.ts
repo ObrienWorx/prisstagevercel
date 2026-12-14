@@ -14,10 +14,11 @@ interface CreateOrderInput {
   paymentStatus: 'pending' | 'completed';
   startDate?: Date;
   notes?: string;
+  paymentReference?: string;
 }
 
 export async function createOrderRecord({
-  subscriberId, productId, pricePaid, paymentGateway, paymentStatus, startDate, notes,
+  subscriberId, productId, pricePaid, paymentGateway, paymentStatus, startDate, notes, paymentReference,
 }: CreateOrderInput) {
   const product = await Product.findById(productId);
   if (!product) throw new Error('Product not found');
@@ -54,6 +55,7 @@ export async function createOrderRecord({
     purchaseDate,
     expiryDate: expiry,
     notes: notes ?? '',
+    ...(paymentReference ? { paymentReference } : {}),
   });
 
   await Transaction.create({

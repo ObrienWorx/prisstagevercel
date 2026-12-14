@@ -1,0 +1,61 @@
+import { NextRequest } from 'next/server';
+import connectDB from '@/lib/mongoose';
+import Product from '@/models/Product';
+import CheckoutToken from '@/models/CheckoutToken';
+import { verifySubscriberToken } from '@/lib/subscriberJwt';
+import { verifyCharge } from '@/lib/payAdvantage';
+import { createOrderRecord } from '@/lib/createOrderRecord';
+import { successResponse, errorResponse } from '@/lib/apiResponse';
+
+function getToken(req: NextRequest) {
+  const auth = req.headers.get('authorization');
+  if (auth?.startsWith('Bearer ')) return auth.substring(7);
+  return req.cookies.get('subscriber_token')?.value ?? null;
+}
+
+export async function POST(req: NextRequest) {
+  const authToken = getToken(req);
+  if (!authToken) return errorResponse('Not authenticated', 401);
+  const payload = verifySubscriberToken(authToken);
+  if (!payload) return errorResponse('Invalid token', 401);
+
+  const { chargeCode, checkoutToken } = await req.json();
+  if (!chargeCode || !checkoutToken) return errorResponse('chargeCode and checkoutToken required');
+
+  await connectDB();
+
+  const ct = await CheckoutToken.findOneAndDelete({ token: checkoutToken });
+  if (!ct) return errorResponse('Invalid or expired checkout session', 400);
+  if (ct.subscriberId !== payload.subscriberId) return errorResponse('Session mismatch', 403);
+
+  const product = await Product.findOne({ slug: ct.planSlug, status: 'published', isActive: true });
+  if (!product) return errorResponse('Product not found', 404);
+
+  // Server-side charge verification — ExternalID check is unconditional, from API response not client
+  try {
+    const charge = await verifyCharge(chargeCode);
+    if (charge.ExternalID !== ct.externalId) return errorResponse('Payment session mismatch', 400);
+    const amountOk = charge.AmountCaptured != null && Math.abs(charge.AmountCaptured - ct.expectedAmount) <= 0.01;
+    if (!amountOk) return errorResponse('Payment amount mismatch', 400);
+  } catch (e) {
+    return errorResponse('Payment verification failed: ' + String(e), 400);
+  }
+
+  try {
+    // paymentReference is unique — prevents the same charge from activating two orders
+    const order = await createOrderRecord({
+      subscriberId: payload.subscriberId,
+      productId: product._id.toString(),
+      pricePaid: ct.expectedAmount,
+      paymentGateway: 'payadvantage',
+      paymentStatus: 'completed',
+      notes: `Pay Advantage charge: ${chargeCode}`,
+      paymentReference: `pa_${chargeCode}`,
+    });
+
+    return successResponse({ orderNumber: order.orderNumber }, 'Subscription activated.');
+  } catch (e: any) {
+    if (e?.code === 11000) return errorResponse('This payment has already been used', 409);
+    return errorResponse('Order creation failed: ' + String(e), 500);
+  }
+}
