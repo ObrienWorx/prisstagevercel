@@ -8336,6 +8336,11 @@ button.le-chapter-pill { font-family: inherit; }
     width: 100%;
     min-inline-size: 0;
   }
+
+  .homepage-hero {
+    background: url('/footer.png') center bottom / cover no-repeat,
+                radial-gradient(circle, #004f8a 0, #003a66 0%, #001a33 47%);
+  }
 }
 
 @media (max-width: 991px) {
